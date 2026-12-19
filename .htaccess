@@ -1,0 +1,12 @@
+Options -Indexes
+
+# Forzar HTTPS
+RewriteEngine On
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Nada del repositorio ni archivos internos se puede abrir desde el navegador
+RedirectMatch 404 /\.git
+<FilesMatch "^(README\.md|\.gitignore|_lib\.php|config\.example\.php)$">
+  Require all denied
+</FilesMatch>

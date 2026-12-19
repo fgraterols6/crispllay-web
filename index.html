@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crispllay · Stream Like a Pro</title>
+<meta name="claude:search" content="Página de venta de la guía Stream Like a Pro de crispllay, que enseña a hacer stream desde una computadora y desde una consola. Muestra una ilustración de un setup de streaming, el temario de las dos rutas, los pasos de cero a en vivo, el precio y las redes de crispllay en Twitch, TikTok, Kick y YouTube. Es una landing page de producto digital, con una sección sobre crispllay con su foto. Estilo oscuro, fondo negro con azul y animaciones suaves.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--acc:#3d7bff;--ink:#0b0d12;--ink2:#151a24;--cream:#eef3ff;--mute:#a9b4c8;--line:#2a3242}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+/* animaciones */
+.btn{transition:transform .18s,box-shadow .18s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px -8px rgba(61,123,255,.7)}
+.route{transition:transform .2s,box-shadow .2s}
+.route:hover{transform:translateY(-4px);box-shadow:0 16px 40px -18px var(--acc)}
+.hero h1,.hero .lead,.hero .ctas,.hero .paths,.hero .by{animation:up .7s both}
+.hero .by{animation-delay:.05s}.hero h1{animation-delay:.12s}.hero .lead{animation-delay:.22s}.hero .ctas{animation-delay:.32s}.hero .paths{animation-delay:.42s}
+.hero svg{animation:pop .9s .2s both}
+@keyframes up{from{opacity:0;transform:translateY(18px)}}
+@keyframes pop{from{opacity:0;transform:scale(.94) translateY(16px)}}
+#chat{animation:chat 6s linear infinite}
+@keyframes chat{to{transform:translateY(-150px)}}
+#ring{animation:ring 3s ease-in-out infinite}
+@keyframes ring{50%{opacity:.55}}
+#pad{animation:bob 3.5s ease-in-out infinite}
+@keyframes bob{50%{transform:translate(250px,386px)}}
+#liveTag{animation:ring 1.4s ease-in-out infinite}
+.fill{animation:grow 1.2s cubic-bezier(.2,.8,.2,1) both}
+@keyframes grow{from{width:0}}
+@supports(animation-timeline:view()){
+  .band:not(.hero) h2,.route,.bar,.step,.card,.net,details,.me>*{animation:up linear both;animation-timeline:view();animation-range:entry 0% entry 40%}
+}
+/* sobre mí */
+.me{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:center}
+.pic{position:relative;max-width:420px;width:100%;aspect-ratio:1;margin:0 auto;border-radius:50%;padding:10px;background:conic-gradient(from var(--a,0deg),var(--acc),#0b0d12 40%,#8fb4ff 70%,var(--acc));animation:spin 6s linear infinite}
+.pic img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;border:6px solid var(--ink);animation:zoom 1s cubic-bezier(.2,.8,.2,1) both}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes spin{to{--a:360deg}}
+@keyframes zoom{from{transform:scale(.85);opacity:0}}
+.pic .live{position:absolute;bottom:8%;right:6%;font-size:14px;padding:6px 12px}
+.me p{color:var(--mute);margin-top:16px;max-width:52ch}
+.me .ctas{margin-top:26px}
+@media(max-width:760px){.me{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--ink);color:var(--cream);font:17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Archivo Black",Archivo,system-ui,sans-serif;font-weight:400;line-height:1.05;margin:0}
+h1{font-size:clamp(40px,7vw,76px);letter-spacing:-.01em}
+h2{font-size:clamp(32px,4.6vw,52px)}
+h3{font-size:22px}
+p{margin:0}
+a{color:inherit}
+img,svg{max-width:100%}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:999px;font:800 17px Archivo,sans-serif;text-decoration:none;border:0;cursor:pointer;background:var(--acc);color:#fff}
+.btn.alt{background:transparent;color:var(--cream);box-shadow:inset 0 0 0 2px var(--line)}
+.btn.alt:hover{box-shadow:inset 0 0 0 2px var(--acc)}
+.btn.acc{background:var(--acc);color:#fff}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:rgba(11,13,18,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--cream);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:64px;padding-inline:max(5vw,16px)}
+.logo{font:400 22px "Archivo Black",sans-serif;text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo b{width:14px;height:14px;border-radius:50%;background:var(--acc);box-shadow:0 0 12px var(--acc);display:inline-block}
+nav ul{display:flex;gap:22px;list-style:none;margin:0 0 0 auto;padding:0;font-weight:600}
+nav ul a{text-decoration:none}
+nav ul a:hover{text-decoration:underline}
+nav .btn{min-height:44px;padding:0 18px;font-size:15px}
+@media(max-width:860px){nav ul{display:none}nav .btn{margin-left:auto}}
+
+/* hero */
+.hero{background:radial-gradient(60% 70% at 75% 45%,rgba(61,123,255,.28),transparent 70%),var(--ink);color:var(--cream)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p.lead{font-size:clamp(18px,1.8vw,21px);max-width:34ch;margin:20px 0 28px;color:var(--mute)}
+.by{font-weight:800;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.live{display:inline-flex;align-items:center;gap:6px;background:#151a24;border:1px solid var(--line);color:var(--cream);font-size:13px;padding:4px 10px;border-radius:4px}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--acc);animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.25}}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.paths{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;font-weight:600}
+.paths span{border:2px solid var(--line);border-radius:999px;padding:6px 14px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* two routes */
+.routes .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:36px}
+.route{background:var(--ink2);border-radius:20px;padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;gap:18px}
+.route header{display:flex;align-items:center;gap:16px}
+.route header svg{flex:none;width:64px;height:64px}
+.route .tag{color:var(--acc);font-weight:800}
+.route ol{margin:0;padding:0;list-style:none;display:grid;gap:14px}
+.route li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;border-top:1px solid var(--line);padding-top:14px}
+.route li b{display:block}
+.route li span{color:var(--mute);font-size:16px}
+.route li em{font-style:normal;width:34px;height:34px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font:400 15px "Archivo Black",sans-serif}
+@media(max-width:860px){.routes .grid{grid-template-columns:minmax(0,1fr)}}
+.sub{color:var(--mute);max-width:60ch;margin-top:14px}
+
+/* specs */
+.specs{background:var(--ink2)}
+.specs .sub{color:var(--mute)}
+.bars{display:grid;gap:18px;margin-top:32px}
+.bar{display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr);gap:16px;align-items:center}
+.bar .t{font-weight:800}
+.bar .t small{display:block;font-weight:400;font-size:14px;color:var(--mute)}
+.track{background:#0b0d12;border-radius:8px;height:44px;position:relative;overflow:hidden}
+.fill{height:100%;background:#24427f;border-radius:8px;display:flex;align-items:center;justify-content:flex-end;padding-right:12px;color:var(--cream);font-weight:800;font-size:15px;white-space:nowrap}
+.fill.hot{background:var(--acc);color:#fff;box-shadow:0 0 20px rgba(61,123,255,.6)}
+@media(max-width:600px){.bar{grid-template-columns:minmax(0,1fr);gap:6px}}
+.note{font-size:14px;color:var(--mute);margin-top:18px}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:36px;counter-reset:s}
+.step{padding:22px 18px 0 0;border-top:4px solid var(--line);position:relative}
+.step.on{border-color:var(--acc)}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:-20px;left:0;width:36px;height:36px;border-radius:50%;background:var(--ink);border:4px solid var(--line);display:grid;place-items:center;font:400 14px "Archivo Black",sans-serif}
+.step.on::before{border-color:var(--acc);background:var(--acc);color:#fff}
+.step b{display:block;font-size:18px;margin-bottom:6px}
+.step span{color:var(--mute);font-size:15px}
+@media(max-width:860px){.steps{grid-template-columns:minmax(0,1fr);gap:26px}.step{border-top:0;border-left:4px solid var(--line);padding:0 0 0 26px}.step.on{border-color:var(--acc)}.step::before{left:-20px;top:0}}
+
+/* buy */
+.buy{background:radial-gradient(50% 80% at 80% 50%,rgba(61,123,255,.3),transparent 70%),var(--ink)}
+.buy .lead{color:var(--mute)}
+.buy .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:center}
+.card{background:var(--ink2);border:1px solid var(--acc);box-shadow:0 0 60px -20px var(--acc);color:var(--cream);border-radius:24px;padding:clamp(24px,3vw,40px);display:grid;gap:18px}
+.price{font:400 clamp(52px,7vw,80px)/1 "Archivo Black",sans-serif}
+.price small{font:600 18px Archivo,sans-serif;color:var(--mute);margin-left:8px}
+.card ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.card li{padding-left:28px;position:relative}
+.card li::before{content:"";position:absolute;left:0;top:7px;width:14px;height:14px;border-radius:50%;background:var(--acc)}
+.card .btn{width:100%}
+.card form{margin:0}
+.btn:disabled{opacity:.7;cursor:wait}
+#buyMsg{font-size:15px;color:var(--mute);min-height:1.5em}
+.fine{font-size:14px;color:var(--mute)}
+@media(max-width:860px){.buy .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* faq */
+details{border-top:1px solid var(--line);padding:18px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:800;font-size:19px;min-height:32px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";color:var(--acc);font:400 24px/1 "Archivo Black",sans-serif}
+details[open] summary::after{content:"–"}
+details p{color:var(--mute);margin-top:10px;max-width:70ch}
+.faq .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px)}
+@media(max-width:860px){.faq .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* socials */
+.social{background:var(--ink2)}
+.nets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:32px}
+.net{display:flex;flex-direction:column;gap:14px;padding:24px;border-radius:20px;text-decoration:none;color:var(--ink);min-height:180px;transition:transform .15s}
+.net:hover{transform:translateY(-3px)}
+.net svg{width:40px;height:40px}
+.net b{font:400 24px "Archivo Black",sans-serif;margin-top:auto}
+.net span{font-weight:600}
+@media(max-width:960px){.nets{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.nets{grid-template-columns:minmax(0,1fr)}.net{min-height:130px}}
+@media(prefers-reduced-motion:reduce){.net{transition:none}}
+
+footer{background:var(--ink);border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;color:var(--mute);font-size:15px}
+</style>
+</head>
+<body>
+
+<nav aria-label="Principal">
+  <div class="wrap">
+    <a class="logo" href="#top"><b></b>crispllay</a>
+    <ul>
+      <li><a href="#rutas">La guía</a></li>
+      <li><a href="#equipo">Equipo</a></li>
+      <li><a href="#pasos">Pasos</a></li>
+      <li><a href="#sobre-mi">Sobre mí</a></li>
+      <li><a href="#faq">Preguntas</a></li>
+      <li><a href="#redes">Redes</a></li>
+    </ul>
+    <a class="btn" href="#comprar">Comprar la guía</a>
+  </div>
+</nav>
+
+<header class="hero band" id="top">
+  <div class="wrap">
+    <div>
+      <div class="by"><span class="live"><i></i>EN VIVO</span> Una guía de crispllay</div>
+      <h1>Stream Like a Pro</h1>
+      <p class="lead">Todo lo que necesitas para salir en vivo con calidad de profesional, desde tu computadora o directo desde tu consola.</p>
+      <div class="ctas">
+        <a class="btn" href="#comprar">Quiero la guía</a>
+        <a class="btn alt" href="#rutas">Ver qué incluye</a>
+      </div>
+      <div class="paths"><span>Desde computadora</span><span>Desde consola</span></div>
+    </div>
+
+    <svg viewBox="0 0 640 470" role="img" aria-label="Ilustración de un setup de streaming: monitor en vivo con chat, micrófono, PC, consola y control">
+      <defs>
+        <linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1a3d"/><stop offset="1" stop-color="#3d7bff"/></linearGradient>
+        <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#151a24"/><stop offset="1" stop-color="#0b0d12"/></linearGradient>
+        <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#3d7bff" stop-opacity=".55"/><stop offset="1" stop-color="#3d7bff" stop-opacity="0"/></radialGradient>
+      </defs>
+      <!-- room -->
+      <rect x="1" y="1" width="638" height="468" rx="28" fill="url(#wall)" stroke="#24427f" stroke-width="2"/>
+      <ellipse cx="300" cy="200" rx="260" ry="170" fill="url(#glow)"/>
+      <!-- acoustic panels -->
+      <g fill="#1c2230"><rect x="36" y="40" width="54" height="54" rx="6"/><rect x="36" y="102" width="54" height="54" rx="6"/><rect x="550" y="40" width="54" height="54" rx="6"/><rect x="550" y="102" width="54" height="54" rx="6"/></g>
+      <!-- ring light -->
+      <circle id="ring" cx="560" cy="250" r="44" fill="none" stroke="#eef3ff" stroke-width="12"/>
+      <circle cx="560" cy="250" r="44" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3"/>
+      <rect x="556" y="294" width="8" height="70" fill="#2a3242"/>
+      <!-- desk -->
+      <rect x="0" y="360" width="640" height="22" fill="#2a3242"/>
+      <rect x="0" y="382" width="640" height="88" fill="#080a0e"/>
+      <rect x="0" y="360" width="640" height="4" fill="#3c4660"/>
+      <!-- monitor -->
+      <rect x="250" y="320" width="40" height="40" fill="#1c2230"/>
+      <rect x="220" y="352" width="100" height="10" rx="4" fill="#1c2230"/>
+      <rect x="110" y="70" width="400" height="252" rx="14" fill="#06070a"/>
+      <rect x="122" y="82" width="376" height="228" rx="6" fill="url(#scr)"/>
+      <!-- game scene on screen -->
+      <path d="M122 250 Q190 200 250 236 T380 222 T498 240 V310 H122Z" fill="#0b0d12" opacity=".85"/>
+      <path d="M122 276 Q210 246 300 270 T498 262 V310 H122Z" fill="#06070a"/>
+      <circle cx="330" cy="150" r="26" fill="#eef3ff" opacity=".9"/>
+      <!-- live badge + viewers -->
+      <rect id="liveTag" x="134" y="94" width="52" height="20" rx="4" fill="#3d7bff"/>
+      <text x="160" y="108" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="800" font-size="11" fill="#0b0d12">LIVE</text>
+      <rect x="192" y="94" width="58" height="20" rx="4" fill="#06070a" opacity=".7"/>
+      <circle cx="203" cy="104" r="3.5" fill="#3d7bff"/>
+      <rect x="211" y="101" width="30" height="6" rx="3" fill="#eef3ff"/>
+      <!-- facecam -->
+      <rect x="134" y="226" width="84" height="66" rx="6" fill="#0b0d12" stroke="#3d7bff" stroke-width="3"/>
+      <circle cx="176" cy="252" r="13" fill="#eef3ff"/>
+      <path d="M150 292 Q176 262 202 292Z" fill="#eef3ff"/>
+      <!-- chat panel -->
+      <rect x="402" y="94" width="86" height="204" rx="6" fill="#06070a" opacity=".78"/>
+      <clipPath id="chatClip"><rect x="402" y="94" width="86" height="172"/></clipPath>
+      <g clip-path="url(#chatClip)"><g id="chat" fill="#eef3ff" opacity=".85">
+        <rect x="412" y="108" width="40" height="6" rx="3" fill="#3d7bff"/><rect x="412" y="120" width="64" height="5" rx="2.5"/>
+        <rect x="412" y="138" width="30" height="6" rx="3" fill="#9ec0ff"/><rect x="412" y="150" width="56" height="5" rx="2.5"/>
+        <rect x="412" y="168" width="44" height="6" rx="3" fill="#3d7bff"/><rect x="412" y="180" width="66" height="5" rx="2.5"/><rect x="412" y="190" width="40" height="5" rx="2.5"/>
+        <rect x="412" y="208" width="34" height="6" rx="3" fill="#9ec0ff"/><rect x="412" y="220" width="60" height="5" rx="2.5"/>
+        <rect x="412" y="238" width="38" height="6" rx="3" fill="#3d7bff"/><rect x="412" y="250" width="50" height="5" rx="2.5"/>
+        <rect x="412" y="258" width="40" height="6" rx="3" fill="#3d7bff"/><rect x="412" y="270" width="64" height="5" rx="2.5"/>
+        <rect x="412" y="288" width="30" height="6" rx="3" fill="#9ec0ff"/><rect x="412" y="300" width="56" height="5" rx="2.5"/>
+        <rect x="412" y="318" width="44" height="6" rx="3" fill="#3d7bff"/><rect x="412" y="330" width="66" height="5" rx="2.5"/><rect x="412" y="340" width="40" height="5" rx="2.5"/>
+        <rect x="412" y="358" width="34" height="6" rx="3" fill="#9ec0ff"/><rect x="412" y="370" width="60" height="5" rx="2.5"/>
+        <rect x="412" y="388" width="38" height="6" rx="3" fill="#3d7bff"/><rect x="412" y="400" width="50" height="5" rx="2.5"/>
+      </g></g>
+      <rect x="412" y="272" width="66" height="16" rx="4" fill="#1c2230"/>
+      <!-- mic arm -->
+      <path d="M96 360 L96 300 L64 210" fill="none" stroke="#2a3242" stroke-width="8" stroke-linecap="round"/>
+      <rect x="44" y="150" width="40" height="72" rx="20" fill="#1c2230" transform="rotate(-18 64 186)"/>
+      <rect x="49" y="156" width="14" height="60" rx="7" fill="#3c4660" transform="rotate(-18 64 186)"/>
+      <!-- console -->
+      <rect x="350" y="322" width="120" height="38" rx="8" fill="#eef3ff"/>
+      <rect x="350" y="322" width="120" height="10" rx="5" fill="#fff"/>
+      <rect x="362" y="342" width="40" height="4" rx="2" fill="#a9b4c8"/>
+      <circle cx="452" cy="344" r="4" fill="#3d7bff"/>
+      <!-- controller -->
+      <g id="pad" style="transform:translate(250px,392px)">
+        <path d="M0 22 Q0 0 26 0 H94 Q120 0 120 22 L128 52 Q132 70 114 70 Q102 70 94 54 H26 Q18 70 6 70 Q-12 70 -8 52Z" fill="#3d7bff"/>
+        <path d="M6 10 Q20 2 40 2 H80" fill="none" stroke="#8fb4ff" stroke-width="3" stroke-linecap="round"/>
+        <rect x="18" y="22" width="22" height="7" rx="2" fill="#0b0d12"/><rect x="25.5" y="14.5" width="7" height="22" rx="2" fill="#0b0d12"/>
+        <circle cx="88" cy="18" r="5" fill="#0b0d12"/><circle cx="100" cy="28" r="5" fill="#0b0d12"/><circle cx="76" cy="28" r="5" fill="#0b0d12"/><circle cx="88" cy="38" r="5" fill="#0b0d12"/>
+        <circle cx="46" cy="44" r="8" fill="#0b0d12"/><circle cx="74" cy="48" r="8" fill="#0b0d12"/>
+      </g>
+      <!-- keyboard -->
+      <rect x="88" y="396" width="140" height="34" rx="6" fill="#1c2230"/>
+      <g fill="#3c4660">
+        <rect x="96" y="403" width="124" height="6" rx="2"/><rect x="96" y="413" width="124" height="6" rx="2"/><rect x="120" y="422" width="76" height="4" rx="2"/>
+      </g>
+      <!-- labels -->
+      <g font-family="Archivo, sans-serif" font-weight="600" font-size="14" fill="#eef3ff">
+        <text x="376" y="452">Consola</text>
+        <text x="96" y="458">Computadora</text>
+        <text x="28" y="258">Micro</text>
+        <text x="530" y="340">Luz</text>
+      </g>
+    </svg>
+  </div>
+</header>
+
+<section class="routes band" id="rutas">
+  <div class="wrap">
+    <h2>Dos rutas, un mismo resultado: un stream que se ve pro</h2>
+    <p class="sub">Elige cómo vas a transmitir. La guía te lleva paso a paso en las dos, desde la instalación hasta tu primer directo en Twitch, Kick, YouTube o TikTok.</p>
+    <div class="grid" id="routeGrid"></div>
+  </div>
+</section>
+
+<section class="specs band" id="equipo">
+  <div class="wrap">
+    <h2>La velocidad de subida es lo primero que hay que revisar</h2>
+    <p class="sub">Antes de comprar una cámara o un micrófono, mide tu internet. Esto es lo que necesitas de subida para cada calidad, con margen para que el stream no se corte.</p>
+    <div class="bars" id="bars"></div>
+    <p class="note">Cifras aproximadas basadas en las recomendaciones públicas de Twitch y YouTube para H.264; la guía explica cómo ajustarlas a tu conexión.</p>
+  </div>
+</section>
+
+<section class="band" id="pasos">
+  <div class="wrap">
+    <h2>De cero a en vivo en cinco pasos</h2>
+    <p class="sub">El orden que sigue la guía, tanto en computadora como en consola.</p>
+    <div class="steps" id="steps"></div>
+  </div>
+</section>
+
+<section class="band" id="sobre-mi">
+  <div class="wrap me">
+    <div class="pic"><img src="crispllay.jpg" alt="Foto de crispllay en su cuarto de stream con luz azul" width="640" height="640"><span class="live"><i></i>EN VIVO</span></div>
+    <div>
+      <h2>Hola, soy crispllay</h2>
+      <p>Hago stream en Twitch, Kick, YouTube y TikTok. En esta guía junté todo lo que aprendí armando mi propio setup, para que tú salgas en vivo con buena imagen y buen audio sin perder meses probando.</p>
+      <div class="ctas"><a class="btn" href="#comprar">Quiero la guía</a><a class="btn alt" href="#redes">Ver mis redes</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="buy band" id="comprar">
+  <div class="wrap">
+    <div>
+      <h2>Empieza a transmitir como un profesional</h2>
+      <p class="lead" style="margin-top:18px;max-width:42ch;font-size:19px;color:var(--mute)">Una sola compra, las dos rutas incluidas. Aprende a configurar, a sonar bien y a construir tu canal con los mismos trucos que usa crispllay.</p>
+    </div>
+    <div class="card">
+      <div class="price">$19.99<small>USD</small></div>
+      <p class="fine">Precio de ejemplo</p>
+      <ul>
+        <li>Ruta completa desde computadora</li>
+        <li>Ruta completa desde consola</li>
+        <li>Configuraciones recomendadas listas para copiar</li>
+        <li>Checklist antes de cada directo</li>
+      </ul>
+      <form id="buyForm" action="/api/checkout.php" method="POST"><button class="btn acc" id="buyBtn" type="submit">Comprar ahora</button></form>
+      <p class="fine">Pago seguro con Stripe. Recibes el PDF en tu correo al instante.</p>
+      <p id="buyMsg" role="status"></p>
+    </div>
+  </div>
+</section>
+
+<section class="faq band" id="faq">
+  <div class="wrap">
+    <h2>Preguntas frecuentes</h2>
+    <div id="faqList"></div>
+  </div>
+</section>
+
+<section class="social band" id="redes">
+  <div class="wrap">
+    <h2>Sígueme en todas partes</h2>
+    <p class="sub">El mismo usuario en todas las plataformas: crispllay.</p>
+    <div class="nets" id="nets"></div>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:28px">
+  <div class="wrap">
+    <span>© <span id="yr"></span> crispllay · Stream Like a Pro</span>
+    <span>crispllay.com</span>
+  </div>
+</footer>
+
+<script>
+{
+const routes=[
+  {tag:'Ruta 1',title:'Desde la computadora',icon:'<svg viewBox="0 0 64 64"><rect x="4" y="8" width="56" height="36" rx="5" fill="#3d7bff"/><rect x="9" y="13" width="46" height="26" rx="2" fill="#0b0d12"/><rect x="26" y="44" width="12" height="8" fill="#a9b4c8"/><rect x="16" y="52" width="32" height="5" rx="2.5" fill="#a9b4c8"/></svg>',
+   items:[
+    ['Qué PC necesitas','Procesador, tarjeta gráfica y RAM: qué importa de verdad y qué no.'],
+    ['OBS Studio de cero','Instalación, escenas, fuentes y cómo capturar tu juego, cámara y pantalla.'],
+    ['Configuración de salida','Codificador NVENC o x264, bitrate, resolución y fotogramas según tu internet.'],
+    ['Audio limpio','Micrófono, supresión de ruido, puerta de ruido y compresor para sonar como radio.'],
+    ['Overlays y alertas','Diseño de tu escena, alertas de seguidores, chat en pantalla y fuentes de navegador.'],
+    ['Conectar tus plataformas','Clave de transmisión de Twitch, Kick y YouTube, y cómo salir en TikTok LIVE.']
+  ]},
+  {tag:'Ruta 2',title:'Desde la consola',icon:'<svg viewBox="0 0 64 64"><path d="M6 26 Q6 14 18 14 H46 Q58 14 58 26 L61 44 Q62 54 53 54 Q47 54 44 46 H20 Q17 54 11 54 Q2 54 3 44Z" fill="#3d7bff"/><rect x="13" y="26" width="13" height="4" rx="1" fill="#0b0d12"/><rect x="17.5" y="21.5" width="4" height="13" rx="1" fill="#0b0d12"/><circle cx="45" cy="24" r="3" fill="#0b0d12"/><circle cx="45" cy="34" r="3" fill="#0b0d12"/><circle cx="40" cy="29" r="3" fill="#0b0d12"/><circle cx="50" cy="29" r="3" fill="#0b0d12"/></svg>',
+   items:[
+    ['Transmitir directo en PS5','Vincula Twitch o YouTube desde el botón Crear y sal en vivo sin PC.'],
+    ['Transmitir directo en Xbox','Usa la app de Twitch en Xbox Series X|S y configura cámara y micrófono.'],
+    ['Nintendo Switch y capturadoras','Switch no transmite sola: cómo elegir y conectar una capturadora HDMI.'],
+    ['Capturadora + OBS','El salto de calidad: juego de consola con overlays, alertas y escenas de PC.'],
+    ['Audio del juego y del chat','Separar el audio del juego, del party chat y tu voz para que todo se escuche.'],
+    ['Cámara y luz','Facecam con lo que ya tienes, encuadre e iluminación que no deslumbra.']
+  ]}
+];
+document.getElementById('routeGrid').innerHTML=routes.map(r=>`
+  <article class="route">
+    <header>${r.icon}<div><div class="tag">${r.tag}</div><h3>${r.title}</h3></div></header>
+    <ol>${r.items.map((it,i)=>`<li><em>${i+1}</em><div><b>${it[0]}</b><span>${it[1]}</span></div></li>`).join('')}</ol>
+  </article>`).join('');
+
+const bars=[
+  ['720p a 30 fps','Ideal para empezar',3000],
+  ['720p a 60 fps','Juegos rápidos',4500],
+  ['1080p a 60 fps','Calidad pro en Twitch',6000],
+  ['1440p a 60 fps','YouTube en alta',12000,1]
+];
+const max=13000;
+document.getElementById('bars').innerHTML=bars.map(b=>`
+  <div class="bar"><div class="t">${b[0]}<small>${b[1]}</small></div>
+  <div class="track"><div class="fill${b[3]?' hot':''}" style="width:${Math.max(28,b[2]/max*100)}%">${(b[2]/1000).toLocaleString('es')} Mbps</div></div></div>`).join('');
+
+const steps=[
+  ['Elige tu ruta','Computadora, consola o las dos combinadas.'],
+  ['Prepara el equipo','Mide tu internet y ajusta lo que ya tienes.'],
+  ['Configura','OBS o la transmisión nativa de tu consola.'],
+  ['Prueba','Una transmisión privada para revisar imagen y audio.'],
+  ['Sal en vivo','Con tu checklist y tus redes conectadas.']
+];
+document.getElementById('steps').innerHTML=steps.map((s,i)=>`<div class="step${i==4?' on':''}"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('');
+
+const faq=[
+  ['¿Necesito una computadora cara?','No. La guía explica qué configuración usar según tu equipo, y si no tienes PC puedes hacer todo desde la consola.'],
+  ['¿Sirve para PlayStation, Xbox y Nintendo Switch?','Sí. PS5 y Xbox Series X|S pueden transmitir sin PC; para Switch la guía te enseña a usar una capturadora.'],
+  ['¿En qué plataformas puedo transmitir?','Twitch, Kick, YouTube y TikTok. La guía cubre cómo conectar cada una.'],
+  ['¿Es para principiantes?','Sí. Empieza desde cero, y si ya transmites, las secciones de audio, overlays y calidad te llevan al siguiente nivel.']
+];
+document.getElementById('faqList').innerHTML=faq.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
+
+const nets=[
+  ['Twitch','https://www.twitch.tv/crispllay','#9146ff','#fff','<path d="M8 4 4 12v28h10v6h6l6-6h8l12-12V4Zm34 22-7 7h-9l-6 6v-6h-8V8h30Z" fill="currentColor"/><path d="M30 14h4v11h-4zm-10 0h4v11h-4z" fill="currentColor"/>'],
+  ['TikTok','https://www.tiktok.com/@crispllay','#eef3ff','#0b0d12','<path d="M30 4h7a11 11 0 0 0 9 9v7a17 17 0 0 1-9-3v14a12 12 0 1 1-12-12v7a5 5 0 1 0 5 5Z" fill="currentColor"/>'],
+  ['Kick','https://kick.com/crispllay','#53fc18','#0b0d12','<path d="M6 6h12v10h4V12h4V8h4V6h12v12h-4v4h-4v4h4v4h4v12H30v-2h-4v-4h-4v-4h-4v10H6Z" fill="currentColor"/>'],
+  ['YouTube','https://www.youtube.com/@crispllay','#ff0033','#fff','<rect x="2" y="10" width="44" height="30" rx="9" fill="currentColor"/><path d="M20 18v14l12-7Z" fill="#ff0033"/>']
+];
+document.getElementById('nets').innerHTML=nets.map(n=>`
+  <a class="net" href="${n[1]}" target="_blank" rel="noopener" style="background:${n[2]};color:${n[3]}">
+    <svg viewBox="0 0 48 48" aria-hidden="true">${n[4]}</svg>
+    <b>${n[0]}</b><span>@crispllay</span></a>`).join('');
+
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+/* Pago: el formulario va a /api/checkout (Stripe). Aquí solo mostramos estado. */
+const f=document.getElementById('buyForm'),btn=document.getElementById('buyBtn'),msg=document.getElementById('buyMsg');
+f.addEventListener('submit',()=>{btn.disabled=true;btn.textContent='Abriendo pago seguro…'});
+addEventListener('pageshow',()=>{btn.disabled=false;btn.textContent='Comprar ahora'});
+if(new URLSearchParams(location.search).get('pago')==='error')msg.textContent='No pudimos abrir el pago. Intenta de nuevo en un momento.';
+}
+</script>
+</body>
+</html>
