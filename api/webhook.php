@@ -43,6 +43,7 @@ function handle_webhook(string $raw, string $sig) {
         . '<p style="color:#a9b4c8;font-size:16px;line-height:1.5">' . $hola . ' aquí tienes tu guía <b style="color:#eef3ff">Stream Like a Pro</b> en PDF, adjunta a este correo.</p>'
         . '<p style="color:#a9b4c8;font-size:16px;line-height:1.5">Empieza por la ruta que vas a usar, computadora o consola, y nos vemos en el chat.</p>'
         . '<p style="margin-top:24px;color:#3d7bff;font-weight:bold">— crispllay</p>'
+        . '<p style="color:#a9b4c8;font-size:15px;line-height:1.5">¿Dudas o no te llegó el PDF? Responde a este correo o escríbeme a <a href="mailto:crispllay@gmail.com" style="color:#3d7bff">crispllay@gmail.com</a>.</p>'
         . '<p style="color:#6b7890;font-size:13px">Twitch · Kick · YouTube · TikTok: @crispllay</p></div>';
 
     [$status, $res] = http_post('https://api.resend.com/emails', [
@@ -53,6 +54,8 @@ function handle_webhook(string $raw, string $sig) {
     ], json_encode([
         'from' => cfg('EMAIL_FROM', 'crispllay <guia@crispllay.com>'),
         'to' => [$email],
+        // Resend no puede enviar desde @gmail.com; las respuestas del comprador llegan a este correo.
+        'reply_to' => cfg('REPLY_TO', 'crispllay@gmail.com'),
         'subject' => 'Tu guía Stream Like a Pro 🎮',
         'html' => $html,
         'attachments' => [['filename' => 'Stream-Like-a-Pro-crispllay.pdf', 'content' => base64_encode($pdf)]],
