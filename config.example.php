@@ -19,6 +19,8 @@ return [
     'RESEND_API_KEY'        => 're_xxx',
     // Remitente; el dominio debe estar verificado en Resend
     'EMAIL_FROM'            => 'crispllay <guia@crispllay.com>',
+    // Cuando el comprador responde el correo, llega aquí
+    'REPLY_TO'              => 'crispllay@gmail.com',
     'SITE_URL'              => 'https://crispllay.com',
     // El PDF también va arriba de public_html, para que nadie lo descargue gratis
     'PDF_PATH'              => __DIR__ . '/guia-stream-like-a-pro.pdf',
