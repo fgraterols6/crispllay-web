@@ -2,334 +2,333 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Crispllay · Stream Like a Pro</title>
-<meta name="claude:search" content="Página de venta de la guía Stream Like a Pro de crispllay, que enseña a hacer stream desde una computadora y desde una consola. Muestra una ilustración de un setup de streaming, el precio y las redes de crispllay en Twitch, TikTok, Kick y YouTube. Es una landing page de producto digital, con una sección sobre crispllay con su foto. Estilo oscuro, fondo negro con azul y animaciones suaves. Empieza con la presentación Hola, soy crispllay con su foto.">
+<meta name="description" content="Stream Like a Pro: la guía de crispllay para hacer stream multiplataforma como un profesional, jugando en PC o en consola.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--acc:#3d7bff;--ink:#0b0d12;--ink2:#151a24;--cream:#eef3ff;--mute:#a9b4c8;--line:#2a3242}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-/* animaciones */
-.btn{transition:transform .18s,box-shadow .18s}
-.btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px -8px rgba(61,123,255,.7)}
-.hero h1,.hero .lead,.hero .ctas,.hero .paths,.hero .by{animation:up .7s both}
-.hero .by{animation-delay:.05s}.hero h1{animation-delay:.12s}.hero .lead{animation-delay:.22s}.hero .ctas{animation-delay:.32s}.hero .paths{animation-delay:.42s}
-.hero svg{animation:pop .9s .2s both}
-@keyframes up{from{opacity:0;transform:translateY(18px)}}
-@keyframes pop{from{opacity:0;transform:scale(.94) translateY(16px)}}
-#chat{animation:chat 6s linear infinite}
-@keyframes chat{to{transform:translateY(-150px)}}
-#ring{animation:ring 3s ease-in-out infinite}
-@keyframes ring{50%{opacity:.55}}
-#pad{animation:bob 3.5s ease-in-out infinite}
-@keyframes bob{50%{transform:translate(250px,386px)}}
-#liveTag{animation:ring 1.4s ease-in-out infinite}
-@supports(animation-timeline:view()){
-  .band:not(.hero) h2,.step,.card,.net,details,.me>*{animation:up linear both;animation-timeline:view();animation-range:entry 0% entry 40%}
-}
-/* sobre mí */
-.me{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:center}
-.pic{position:relative;max-width:420px;width:100%;aspect-ratio:1;margin:0 auto;border-radius:50%;padding:10px;background:conic-gradient(from var(--a,0deg),var(--acc),#0b0d12 40%,#8fb4ff 70%,var(--acc));animation:spin 6s linear infinite}
-.pic img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;border:6px solid var(--ink);animation:zoom 1s cubic-bezier(.2,.8,.2,1) both}
-@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
-@keyframes spin{to{--a:360deg}}
-@keyframes zoom{from{transform:scale(.85);opacity:0}}
-.pic .live{position:absolute;bottom:8%;right:6%;font-size:14px;padding:6px 12px}
-.me p{color:var(--mute);margin-top:16px;max-width:52ch}
-.me .ctas{margin-top:26px}
-@media(max-width:760px){.me{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation:none!important;transition:none!important}}
-body{margin:0;background:var(--ink);color:var(--cream);font:17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Archivo Black",Archivo,system-ui,sans-serif;font-weight:400;line-height:1.05;margin:0}
-h1{font-size:clamp(40px,7vw,76px);letter-spacing:-.01em}
-h2{font-size:clamp(32px,4.6vw,52px)}
-h3{font-size:22px}
-p{margin:0}
-a{color:inherit}
-img,svg{max-width:100%}
-.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:1240px;margin:0 auto}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:999px;font:800 17px Archivo,sans-serif;text-decoration:none;border:0;cursor:pointer;background:var(--acc);color:#fff}
-.btn.alt{background:transparent;color:var(--cream);box-shadow:inset 0 0 0 2px var(--line)}
-.btn.alt:hover{box-shadow:inset 0 0 0 2px var(--acc)}
-.btn.acc{background:var(--acc);color:#fff}
-.btn:focus-visible,a:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
+:root{--acc:#3d7bff;--acc2:#1f4dff;--ink:#050608;--ink2:#0d1017;--cream:#eef3ff;--mute:#8c97ab;--line:#232a36}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--cream);font:500 15px/1.5 "Inter Tight",system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.big{font-weight:900;text-transform:uppercase;letter-spacing:-.055em;line-height:.86}
+.tag{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.tag::before{content:"[ "}.tag::after{content:" ]"}
+.cap{font-weight:800;text-transform:uppercase;letter-spacing:-.01em;line-height:1.08}
+.btn{display:inline-flex;align-items:center;gap:10px;font:800 12px/1 "Inter Tight",sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:14px 18px;border:1px solid var(--cream);border-radius:2px;transition:background .2s,color .2s,transform .2s}
+.btn:hover{background:var(--cream);color:var(--ink);transform:translateY(-2px)}
+.btn.fill{background:var(--cream);color:var(--ink)}
+.btn.fill:hover{background:var(--ink);color:var(--cream)}
 
 /* nav */
-nav{position:sticky;top:0;z-index:5;background:rgba(11,13,18,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--cream);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;gap:20px;min-height:64px;padding-inline:max(5vw,16px)}
-.logo{font:400 22px "Archivo Black",sans-serif;text-decoration:none;display:flex;align-items:center;gap:8px}
-.logo b{width:14px;height:14px;border-radius:50%;background:var(--acc);box-shadow:0 0 12px var(--acc);display:inline-block}
-nav ul{display:flex;gap:22px;list-style:none;margin:0 0 0 auto;padding:0;font-weight:600}
-nav ul a{text-decoration:none}
-nav ul a:hover{text-decoration:underline}
-nav .btn{min-height:44px;padding:0 18px;font-size:15px}
-@media(max-width:860px){nav ul{display:none}nav .btn{margin-left:auto}}
+nav{position:sticky;top:0;z-index:20;background:rgba(5,6,8,.72);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:24px;height:60px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;text-transform:uppercase;letter-spacing:-.03em;font-size:15px}
+.logo b{width:26px;height:26px;border-radius:5px;background:linear-gradient(140deg,#6d9bff,var(--acc2));display:grid;place-items:center;font-size:11px;color:#fff;box-shadow:0 0 18px -2px var(--acc)}
+nav ul{display:flex;gap:26px;list-style:none;margin-left:auto}
+nav ul a{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);transition:color .2s}
+nav ul a:hover{color:var(--cream)}
+nav .btn{padding:10px 14px}
+@media(max-width:760px){nav ul{display:none}nav .btn{margin-left:auto}}
+
+/* blobs */
+.blob{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none;z-index:0}
+.b1{width:620px;height:420px;background:radial-gradient(closest-side,#2b5cff,#1236d8 55%,transparent);top:-80px;right:-120px;animation:drift 16s ease-in-out infinite alternate}
+.b2{width:520px;height:380px;background:radial-gradient(closest-side,#1d43ff,transparent);bottom:-140px;left:-160px;opacity:.75;animation:drift 20s ease-in-out infinite alternate-reverse}
+@keyframes drift{to{transform:translate(-60px,50px) scale(1.12)}}
 
 /* hero */
-.hero{background:radial-gradient(60% 70% at 75% 45%,rgba(61,123,255,.28),transparent 70%),var(--ink);color:var(--cream)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
-.hero p.lead{font-size:clamp(18px,1.8vw,21px);max-width:34ch;margin:20px 0 28px;color:var(--mute)}
-.by{font-weight:800;margin-bottom:14px;display:flex;align-items:center;gap:10px}
-.live{display:inline-flex;align-items:center;gap:6px;background:#151a24;border:1px solid var(--line);color:var(--cream);font-size:13px;padding:4px 10px;border-radius:4px}
-.live i{width:8px;height:8px;border-radius:50%;background:var(--acc);animation:blink 1.2s infinite}
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero .wrap{position:relative;z-index:1;padding-top:54px;padding-bottom:64px}
+.hero h1{font-size:clamp(54px,12.4vw,172px)}
+.hero h1 span{display:block}
+.hero h1 .dim{color:transparent;-webkit-text-stroke:1.5px rgba(238,243,255,.55)}
+.marks{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:22px 0 46px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+.hgrid .cap{font-size:clamp(18px,1.9vw,24px)}
+.hgrid p{color:var(--mute);margin-top:16px;max-width:36ch}
+.hgrid .btn{margin-top:22px}
+.photo{position:relative;justify-self:center;width:min(100%,380px);aspect-ratio:1;border-radius:50%;outline:1px solid rgba(255,255,255,.12);outline-offset:10px;overflow:hidden;box-shadow:0 40px 80px -30px #1f4dff,0 0 0 1px rgba(255,255,255,.08);animation:float 7s ease-in-out infinite}
+.photo img{width:100%;height:100%;object-fit:cover;transform:scale(1.04);filter:saturate(1.15) contrast(1.05)}
+.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(31,77,255,.55))}
+.photo .live{position:absolute;left:50%;bottom:22px;translate:-50% 0;z-index:1;font-size:10px;font-weight:800;letter-spacing:.1em;background:rgba(5,6,8,.75);padding:6px 9px;border-radius:2px;display:flex;align-items:center;gap:6px}
+.photo .live i{width:7px;height:7px;border-radius:50%;background:#ff3355;animation:blink 1.4s infinite}
 @keyframes blink{50%{opacity:.25}}
-.ctas{display:flex;flex-wrap:wrap;gap:12px}
-.paths{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;font-weight:600}
-.paths span{border:2px solid var(--line);border-radius:999px;padding:6px 14px}
-@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+@keyframes float{50%{transform:translateY(-12px)}}
+.stat{border:1px solid var(--line);background:rgba(13,16,23,.6);backdrop-filter:blur(8px);padding:18px;border-radius:3px}
+.stat+.stat{margin-top:12px}
+.stat b{display:block;font-weight:900;font-size:48px;letter-spacing:-.05em;line-height:1}
+.stat b small{font-size:18px;letter-spacing:0}
+.stat span{display:block;font-size:12px;color:var(--mute);margin-top:8px;max-width:18ch}
+@media(max-width:900px){.hgrid{grid-template-columns:1fr}.photo{order:-1;width:min(78%,320px)}}
 
-.sub{color:var(--mute);max-width:60ch;margin-top:14px}
+/* guide */
+.guide{position:relative;padding:110px 0 90px;overflow:hidden}
+.guide .lab{display:grid;grid-template-columns:160px 1fr;gap:24px}
+.guide h2{font-size:clamp(26px,3.6vw,46px);max-width:22ch}
+.guide h2 em{font-style:normal;color:#5a6680}
+.guide p{color:var(--mute);max-width:52ch;margin-top:20px}
+.keys{position:relative;height:300px;margin-top:40px}
+.key{position:absolute;width:96px;height:96px;border-radius:20px;display:grid;place-items:center;font-size:36px;font-weight:900;transform:rotate(var(--r));animation:bob 6s ease-in-out infinite;animation-delay:var(--d)}
+.key::after{content:"";position:absolute;inset:7px;border-radius:15px;border-top:1px solid rgba(255,255,255,.5)}
+.k1{left:8%;top:20px;--r:-14deg;--d:0s;background:linear-gradient(160deg,#fff,#c9d2e3);color:#111;box-shadow:0 18px 0 -4px #8f99ad,0 30px 50px -10px #000}
+.k2{left:42%;top:120px;--r:10deg;--d:-2s;background:linear-gradient(160deg,#5d8dff,#1f4dff);color:#fff;box-shadow:0 18px 0 -4px #1030b0,0 30px 60px -10px #1f4dff}
+.k3{right:10%;top:10px;--r:16deg;--d:-4s;background:linear-gradient(160deg,#3a4150,#151922);color:#fff;box-shadow:0 18px 0 -4px #0a0c10,0 30px 50px -10px #000}
+.k4{right:30%;top:200px;width:70px;height:70px;font-size:26px;--r:-8deg;--d:-1s;background:linear-gradient(160deg,#fff,#c9d2e3);color:var(--acc2);box-shadow:0 14px 0 -4px #8f99ad,0 24px 40px -10px #000}
+.key svg{width:44px;height:44px}
+@keyframes bob{50%{transform:rotate(calc(var(--r) * -1)) translateY(-16px)}}
+@media(max-width:760px){.guide .lab{grid-template-columns:1fr}.keys{height:240px}.key{transform:scale(.8) rotate(var(--r))}}
 
-/* steps */
-.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:36px;counter-reset:s}
-.step{padding:22px 18px 0 0;border-top:4px solid var(--line);position:relative}
-.step.on{border-color:var(--acc)}
-.step::before{counter-increment:s;content:counter(s);position:absolute;top:-20px;left:0;width:36px;height:36px;border-radius:50%;background:var(--ink);border:4px solid var(--line);display:grid;place-items:center;font:400 14px "Archivo Black",sans-serif}
-.step.on::before{border-color:var(--acc);background:var(--acc);color:#fff}
-.step b{display:block;font-size:18px;margin-bottom:6px}
-.step span{color:var(--mute);font-size:15px}
-@media(max-width:860px){.steps{grid-template-columns:minmax(0,1fr);gap:26px}.step{border-top:0;border-left:4px solid var(--line);padding:0 0 0 26px}.step.on{border-color:var(--acc)}.step::before{left:-20px;top:0}}
+/* split headline */
+.split{padding:40px 0 100px;border-bottom:1px solid var(--line)}
+.split .big{font-size:clamp(46px,9vw,128px)}
+.split .r{text-align:right;margin-top:6px}
+.split .r span{color:var(--acc)}
+.split .sub{display:grid;grid-template-columns:160px 1fr;gap:24px;margin-top:40px}
+.split .sub .cap{font-size:clamp(20px,2.4vw,30px);max-width:26ch}
+@media(max-width:760px){.split .sub{grid-template-columns:1fr}}
+
+
+/* know */
+.know{padding:100px 0;border-top:1px solid var(--line);position:relative;overflow:hidden}
+.know .head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:40px}
+.know h2{font-size:clamp(40px,7vw,96px)}
+.kgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.kcard{border:1px solid var(--line);background:var(--ink2);padding:32px 28px 30px;border-radius:3px;position:relative;overflow:hidden}
+.kcard.blue{background:linear-gradient(165deg,#2b5cff,#1236d8 75%);border-color:transparent}
+.kcard.blue .tag{color:rgba(255,255,255,.75)}
+.kcard h3{font-weight:900;text-transform:uppercase;letter-spacing:-.04em;line-height:.95;font-size:clamp(30px,3.6vw,48px);margin:16px 0 18px}
+.kcard p{color:var(--mute);max-width:46ch}
+.kcard.blue p{color:rgba(255,255,255,.85)}
+.kcard ul{list-style:none;margin-top:22px;border-top:1px solid var(--line)}
+.kcard.blue ul{border-color:rgba(255,255,255,.28)}
+.kcard li{padding:12px 0;border-bottom:1px solid var(--line);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.02em}
+.kcard.blue li{border-color:rgba(255,255,255,.28)}
+.kcard li b{color:var(--acc)}
+.kcard.blue li b{color:#fff;opacity:.6}
+@media(max-width:860px){.kgrid{grid-template-columns:1fr}}
 
 /* buy */
-.buy{background:radial-gradient(50% 80% at 80% 50%,rgba(61,123,255,.3),transparent 70%),var(--ink)}
-.buy .lead{color:var(--mute)}
-.buy .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:center}
-.card{background:var(--ink2);border:1px solid var(--acc);box-shadow:0 0 60px -20px var(--acc);color:var(--cream);border-radius:24px;padding:clamp(24px,3vw,40px);display:grid;gap:18px}
-.price{font:400 clamp(52px,7vw,80px)/1 "Archivo Black",sans-serif}
-.price small{font:600 18px Archivo,sans-serif;color:var(--mute);margin-left:8px}
-.card ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
-.card li{padding-left:28px;position:relative}
-.card li::before{content:"";position:absolute;left:0;top:7px;width:14px;height:14px;border-radius:50%;background:var(--acc)}
-.card .btn{width:100%}
-.card form{margin:0}
-.btn:disabled{opacity:.7;cursor:wait}
-#buyMsg{font-size:15px;color:var(--mute);min-height:1.5em}
-.fine{font-size:14px;color:var(--mute)}
-@media(max-width:860px){.buy .wrap{grid-template-columns:minmax(0,1fr)}}
+.buy{display:grid;grid-template-columns:1fr 1fr;min-height:560px}
+.buy .left{padding:80px 24px 80px max(24px,calc((100vw - 1240px)/2 + 24px));border-right:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;gap:40px}
+.buy .left h2{font-size:clamp(40px,6vw,84px)}
+.buy .left p{color:var(--mute);max-width:40ch}
+.panel{background:linear-gradient(170deg,#2b5cff,#1236d8 70%,#0d27a8);padding:56px max(24px,calc((100vw - 1240px)/2 + 24px)) 56px 48px;position:relative;overflow:hidden}
+.panel::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.35),transparent);top:-160px;right:-120px;filter:blur(30px)}
+.panel>*{position:relative}
+.panel .tag{color:rgba(255,255,255,.7)}
+.price{font-weight:900;font-size:clamp(72px,9vw,124px);letter-spacing:-.06em;line-height:.9;margin:18px 0 4px}
+.price small{font-size:20px;letter-spacing:0;margin-left:6px}
+.fine{font-size:12px;color:rgba(255,255,255,.72)}
+.panel ul{list-style:none;margin:28px 0;border-top:1px solid rgba(255,255,255,.25)}
+.panel li{padding:13px 0;border-bottom:1px solid rgba(255,255,255,.25);font-weight:700;text-transform:uppercase;font-size:13px;letter-spacing:.02em;display:flex;justify-content:space-between}
+.panel li::after{content:"✓"}
+.panel button{cursor:pointer;width:100%;justify-content:center;padding:18px;font-size:13px;border-color:#fff;background:#fff;color:var(--acc2)}
+.panel button:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.panel button:disabled{opacity:.7;cursor:wait}
+#buyMsg{margin-top:12px;font-weight:700;font-size:13px}
+@media(max-width:900px){.buy{grid-template-columns:1fr}.buy .left{border-right:0;padding:70px 24px 40px}.panel{padding:44px 24px}}
 
 /* faq */
-details{border-top:1px solid var(--line);padding:18px 0}
-details:last-child{border-bottom:1px solid var(--line)}
-summary{cursor:pointer;font-weight:800;font-size:19px;min-height:32px;list-style:none;display:flex;justify-content:space-between;gap:16px}
-summary::after{content:"+";color:var(--acc);font:400 24px/1 "Archivo Black",sans-serif}
-details[open] summary::after{content:"–"}
-details p{color:var(--mute);margin-top:10px;max-width:70ch}
-.faq .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px)}
-@media(max-width:860px){.faq .wrap{grid-template-columns:minmax(0,1fr)}}
+.faq{padding:100px 0;border-top:1px solid var(--line)}
+.faq .head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:36px}
+.faq h2{font-size:clamp(40px,6vw,84px)}
+.fgrid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+.fgrid div{padding:22px 20px 26px 0;border-right:1px solid var(--line)}
+.fgrid div+div{padding-left:20px}
+.fgrid div:last-child{border-right:0}
+.fgrid .n{font-size:11px;font-weight:800;color:var(--acc);letter-spacing:.08em}
+.fgrid h3{font-weight:800;text-transform:uppercase;font-size:16px;line-height:1.15;margin:12px 0 10px;letter-spacing:-.01em}
+.fgrid p{color:var(--mute);font-size:14px}
+@media(max-width:900px){.fgrid{grid-template-columns:1fr 1fr}.fgrid div:nth-child(2){border-right:0}.fgrid div:nth-child(3){padding-left:0;grid-column:1/-1}.fgrid div:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:560px){.fgrid{grid-template-columns:1fr}.fgrid div{border-right:0;padding-left:0!important}.fgrid div+div{border-top:1px solid var(--line)}}
 
-/* socials */
-.social{background:var(--ink2)}
-.nets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:32px}
-.net{display:flex;flex-direction:column;gap:14px;padding:24px;border-radius:20px;text-decoration:none;color:var(--ink);min-height:180px;transition:transform .15s}
-.net:hover{transform:translateY(-3px)}
-.net svg{width:40px;height:40px}
-.net b{font:400 24px "Archivo Black",sans-serif;margin-top:auto}
-.net span{font-weight:600}
-@media(max-width:960px){.nets{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:420px){.nets{grid-template-columns:minmax(0,1fr)}.net{min-height:130px}}
-@media(prefers-reduced-motion:reduce){.net{transition:none}}
+/* social */
+.social{border-top:1px solid var(--line)}
+.nets{display:grid;grid-template-columns:repeat(4,1fr)}
+.net{padding:34px 24px 30px;border-right:1px solid var(--line);position:relative;overflow:hidden;transition:color .25s}
+.net:last-child{border-right:0}
+.net::before{content:"";position:absolute;inset:0;background:var(--c);transform:translateY(101%);transition:transform .35s cubic-bezier(.2,.8,.2,1);z-index:0}
+.net:hover::before{transform:none}
+.net:hover{color:var(--t)}
+.net>*{position:relative;z-index:1}
+.net svg{width:30px;height:30px}
+.net b{display:block;font-weight:900;text-transform:uppercase;letter-spacing:-.04em;font-size:clamp(26px,3vw,40px);margin-top:26px;line-height:1}
+.net span{display:flex;justify-content:space-between;font-size:12px;font-weight:700;opacity:.7;margin-top:8px}
+.net span::after{content:"↗"}
+@media(max-width:760px){.nets{grid-template-columns:1fr 1fr}.net:nth-child(2){border-right:0}.net:nth-child(n+3){border-top:1px solid var(--line)}}
 
-footer{background:var(--ink);border-top:1px solid var(--line)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;color:var(--mute);font-size:15px}
+/* footer */
+footer{position:relative;overflow:hidden;border-top:1px solid var(--line);padding:56px 0 26px}
+footer .word{font-size:clamp(56px,16.5vw,232px);color:transparent;-webkit-text-stroke:1px #2a3446;white-space:nowrap;margin-bottom:28px;user-select:none}
+footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+footer .row a{color:var(--cream)}
+
+/* reveal */
+@supports (animation-timeline:view()){
+  .rv{animation:up both linear;animation-timeline:view();animation-range:entry 0% entry 55%}
+  @keyframes up{from{opacity:0;transform:translateY(40px)}}
+}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <nav aria-label="Principal">
   <div class="wrap">
-    <a class="logo" href="#"><b></b>crispllay</a>
+    <a class="logo" href="#"><b>▶</b>crispllay</a>
     <ul>
-      <li><a href="#sobre-mi">Sobre mí</a></li>
+      <li><a href="#guia">La guía</a></li>
+      <li><a href="#saber">Qué necesitas</a></li>
+      <li><a href="#comprar">Precio</a></li>
       <li><a href="#faq">Preguntas</a></li>
       <li><a href="#redes">Redes</a></li>
     </ul>
-    <a class="btn" href="#comprar">Comprar la guía</a>
+    <a class="btn" href="#comprar">Comprar</a>
   </div>
 </nav>
 
-<section class="band" id="sobre-mi">
-  <div class="wrap me">
-    <div class="pic"><img src="crispllay.jpg" alt="Foto de crispllay en su cuarto de stream con luz azul" width="640" height="640"><span class="live"><i></i>EN VIVO</span></div>
-    <div>
-      <h2>Hola, soy crispllay</h2>
-      <p>Hago stream en Twitch, Kick, YouTube y TikTok. En esta guía junté todo lo que aprendí armando mi propio setup, para que tú salgas en vivo con buena imagen y buen audio sin perder meses probando.</p>
-      <div class="ctas"><a class="btn" href="#comprar">Quiero la guía</a><a class="btn alt" href="#redes">Ver mis redes</a></div>
-    </div>
-  </div>
-</section>
-
-<header class="hero band" id="top">
+<header class="hero" id="sobre-mi">
+  <div class="blob b1"></div><div class="blob b2"></div>
   <div class="wrap">
-    <div>
-      <div class="by"><span class="live"><i></i>EN VIVO</span> Una guía de crispllay</div>
-      <h1>Stream Like a Pro</h1>
-      <p class="lead">Todo lo que necesitas para salir en vivo con calidad de profesional, desde tu computadora o directo desde tu consola.</p>
-      <div class="ctas">
+    <h1 class="big"><span>Hola, soy</span> <span class="dim">crispllay</span></h1>
+    <div class="marks"><span class="tag">Streamer</span><span class="tag">Multiplataforma</span><span class="tag">@crispllay</span></div>
+    <div class="hgrid">
+      <div>
+        <div class="cap">Streamer, gamer y creador de la guía Stream Like a Pro</div>
+        <p>Hago stream multiplataforma. En esta guía junté todo lo que aprendí armando mi propio setup, para que tú salgas en vivo con buena imagen y buen audio sin perder meses probando.</p>
         <a class="btn" href="#comprar">Quiero la guía</a>
-        <a class="btn alt" href="#faq">Preguntas</a>
       </div>
-      <div class="paths"><span>Desde computadora</span><span>Desde consola</span></div>
+      <div class="photo"><img src="crispllay.jpg" alt="Foto de crispllay en su cuarto de stream con luz azul" width="640" height="640"><span class="live"><i></i>EN VIVO</span></div>
     </div>
-
-    <svg viewBox="0 0 640 470" role="img" aria-label="Ilustración de un setup de streaming: monitor en vivo con chat, micrófono, PC, consola y control">
-      <defs>
-        <linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1a3d"/><stop offset="1" stop-color="#3d7bff"/></linearGradient>
-        <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#151a24"/><stop offset="1" stop-color="#0b0d12"/></linearGradient>
-        <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#3d7bff" stop-opacity=".55"/><stop offset="1" stop-color="#3d7bff" stop-opacity="0"/></radialGradient>
-      </defs>
-      <!-- room -->
-      <rect x="1" y="1" width="638" height="468" rx="28" fill="url(#wall)" stroke="#24427f" stroke-width="2"/>
-      <ellipse cx="300" cy="200" rx="260" ry="170" fill="url(#glow)"/>
-      <!-- acoustic panels -->
-      <g fill="#1c2230"><rect x="36" y="40" width="54" height="54" rx="6"/><rect x="36" y="102" width="54" height="54" rx="6"/><rect x="550" y="40" width="54" height="54" rx="6"/><rect x="550" y="102" width="54" height="54" rx="6"/></g>
-      <!-- ring light -->
-      <circle id="ring" cx="560" cy="250" r="44" fill="none" stroke="#eef3ff" stroke-width="12"/>
-      <circle cx="560" cy="250" r="44" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3"/>
-      <rect x="556" y="294" width="8" height="70" fill="#2a3242"/>
-      <!-- desk -->
-      <rect x="0" y="360" width="640" height="22" fill="#2a3242"/>
-      <rect x="0" y="382" width="640" height="88" fill="#080a0e"/>
-      <rect x="0" y="360" width="640" height="4" fill="#3c4660"/>
-      <!-- monitor -->
-      <rect x="250" y="320" width="40" height="40" fill="#1c2230"/>
-      <rect x="220" y="352" width="100" height="10" rx="4" fill="#1c2230"/>
-      <rect x="110" y="70" width="400" height="252" rx="14" fill="#06070a"/>
-      <rect x="122" y="82" width="376" height="228" rx="6" fill="url(#scr)"/>
-      <!-- game scene on screen -->
-      <path d="M122 250 Q190 200 250 236 T380 222 T498 240 V310 H122Z" fill="#0b0d12" opacity=".85"/>
-      <path d="M122 276 Q210 246 300 270 T498 262 V310 H122Z" fill="#06070a"/>
-      <circle cx="330" cy="150" r="26" fill="#eef3ff" opacity=".9"/>
-      <!-- live badge + viewers -->
-      <rect id="liveTag" x="134" y="94" width="52" height="20" rx="4" fill="#3d7bff"/>
-      <text x="160" y="108" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="800" font-size="11" fill="#0b0d12">LIVE</text>
-      <rect x="192" y="94" width="58" height="20" rx="4" fill="#06070a" opacity=".7"/>
-      <circle cx="203" cy="104" r="3.5" fill="#3d7bff"/>
-      <rect x="211" y="101" width="30" height="6" rx="3" fill="#eef3ff"/>
-      <!-- facecam -->
-      <rect x="134" y="226" width="84" height="66" rx="6" fill="#0b0d12" stroke="#3d7bff" stroke-width="3"/>
-      <circle cx="176" cy="252" r="13" fill="#eef3ff"/>
-      <path d="M150 292 Q176 262 202 292Z" fill="#eef3ff"/>
-      <!-- chat panel -->
-      <rect x="402" y="94" width="86" height="204" rx="6" fill="#06070a" opacity=".78"/>
-      <clipPath id="chatClip"><rect x="402" y="94" width="86" height="172"/></clipPath>
-      <g clip-path="url(#chatClip)"><g id="chat" fill="#eef3ff" opacity=".85">
-        <rect x="412" y="108" width="40" height="6" rx="3" fill="#3d7bff"/><rect x="412" y="120" width="64" height="5" rx="2.5"/>
-        <rect x="412" y="138" width="30" height="6" rx="3" fill="#9ec0ff"/><rect x="412" y="150" width="56" height="5" rx="2.5"/>
-        <rect x="412" y="168" width="44" height="6" rx="3" fill="#3d7bff"/><rect x="412" y="180" width="66" height="5" rx="2.5"/><rect x="412" y="190" width="40" height="5" rx="2.5"/>
-        <rect x="412" y="208" width="34" height="6" rx="3" fill="#9ec0ff"/><rect x="412" y="220" width="60" height="5" rx="2.5"/>
-        <rect x="412" y="238" width="38" height="6" rx="3" fill="#3d7bff"/><rect x="412" y="250" width="50" height="5" rx="2.5"/>
-        <rect x="412" y="258" width="40" height="6" rx="3" fill="#3d7bff"/><rect x="412" y="270" width="64" height="5" rx="2.5"/>
-        <rect x="412" y="288" width="30" height="6" rx="3" fill="#9ec0ff"/><rect x="412" y="300" width="56" height="5" rx="2.5"/>
-        <rect x="412" y="318" width="44" height="6" rx="3" fill="#3d7bff"/><rect x="412" y="330" width="66" height="5" rx="2.5"/><rect x="412" y="340" width="40" height="5" rx="2.5"/>
-        <rect x="412" y="358" width="34" height="6" rx="3" fill="#9ec0ff"/><rect x="412" y="370" width="60" height="5" rx="2.5"/>
-        <rect x="412" y="388" width="38" height="6" rx="3" fill="#3d7bff"/><rect x="412" y="400" width="50" height="5" rx="2.5"/>
-      </g></g>
-      <rect x="412" y="272" width="66" height="16" rx="4" fill="#1c2230"/>
-      <!-- mic arm -->
-      <path d="M96 360 L96 300 L64 210" fill="none" stroke="#2a3242" stroke-width="8" stroke-linecap="round"/>
-      <rect x="44" y="150" width="40" height="72" rx="20" fill="#1c2230" transform="rotate(-18 64 186)"/>
-      <rect x="49" y="156" width="14" height="60" rx="7" fill="#3c4660" transform="rotate(-18 64 186)"/>
-      <!-- console -->
-      <rect x="350" y="322" width="120" height="38" rx="8" fill="#eef3ff"/>
-      <rect x="350" y="322" width="120" height="10" rx="5" fill="#fff"/>
-      <rect x="362" y="342" width="40" height="4" rx="2" fill="#a9b4c8"/>
-      <circle cx="452" cy="344" r="4" fill="#3d7bff"/>
-      <!-- controller -->
-      <g id="pad" style="transform:translate(250px,392px)">
-        <path d="M0 22 Q0 0 26 0 H94 Q120 0 120 22 L128 52 Q132 70 114 70 Q102 70 94 54 H26 Q18 70 6 70 Q-12 70 -8 52Z" fill="#3d7bff"/>
-        <path d="M6 10 Q20 2 40 2 H80" fill="none" stroke="#8fb4ff" stroke-width="3" stroke-linecap="round"/>
-        <rect x="18" y="22" width="22" height="7" rx="2" fill="#0b0d12"/><rect x="25.5" y="14.5" width="7" height="22" rx="2" fill="#0b0d12"/>
-        <circle cx="88" cy="18" r="5" fill="#0b0d12"/><circle cx="100" cy="28" r="5" fill="#0b0d12"/><circle cx="76" cy="28" r="5" fill="#0b0d12"/><circle cx="88" cy="38" r="5" fill="#0b0d12"/>
-        <circle cx="46" cy="44" r="8" fill="#0b0d12"/><circle cx="74" cy="48" r="8" fill="#0b0d12"/>
-      </g>
-      <!-- keyboard -->
-      <rect x="88" y="396" width="140" height="34" rx="6" fill="#1c2230"/>
-      <g fill="#3c4660">
-        <rect x="96" y="403" width="124" height="6" rx="2"/><rect x="96" y="413" width="124" height="6" rx="2"/><rect x="120" y="422" width="76" height="4" rx="2"/>
-      </g>
-      <!-- labels -->
-      <g font-family="Archivo, sans-serif" font-weight="600" font-size="14" fill="#eef3ff">
-        <text x="376" y="452">Consola</text>
-        <text x="96" y="458">Computadora</text>
-        <text x="28" y="258">Micro</text>
-        <text x="530" y="340">Luz</text>
-      </g>
-    </svg>
   </div>
 </header>
 
-<section class="buy band" id="comprar">
+<section class="guide" id="guia">
   <div class="wrap">
-    <div>
-      <h2>Empieza a transmitir como un profesional</h2>
-      <p class="lead" style="margin-top:18px;max-width:42ch;font-size:19px;color:var(--mute)">Una sola compra, las dos rutas incluidas. Aprende a configurar, a sonar bien y a construir tu canal con los mismos trucos que usa crispllay.</p>
+    <div class="lab rv">
+      <span class="tag">La guía</span>
+      <div>
+        <h2 class="cap">Stream Like a Pro: todo para salir en vivo <em>con calidad de profesional</em></h2>
+        <p>Para jugar en computadora o en consola, siempre transmitiendo desde tu computadora. Configuración, audio, imagen y los trucos que uso en cada directo, en un solo PDF.</p>
+      </div>
     </div>
-    <div class="card">
-      <div class="price">$19.99<small>USD</small></div>
-      <p class="fine">Precio de ejemplo</p>
-      <ul>
-        <li>Ruta completa desde computadora</li>
-        <li>Ruta completa desde consola</li>
-        <li>Configuraciones recomendadas listas para copiar</li>
-        <li>Checklist antes de cada directo</li>
-      </ul>
-      <form id="buyForm" action="/api/checkout.php" method="POST"><button class="btn acc" id="buyBtn" type="submit">Comprar ahora</button></form>
-      <p class="fine">Pago seguro con Stripe. Recibes el PDF en tu correo al instante.</p>
-      <p id="buyMsg" role="status"></p>
+    <div class="keys" aria-hidden="true">
+      <div class="key k1">▶</div>
+      <div class="key k2"><svg viewBox="0 0 48 48" fill="currentColor"><path d="M14 14h20a10 10 0 0 1 9.6 12.8l-2.3 8A5 5 0 0 1 32.5 37L29 32H19l-3.5 5a5 5 0 0 1-8.8-2.2l-2.3-8A10 10 0 0 1 14 14Zm1 6v3h-3v3h3v3h3v-3h3v-3h-3v-3Zm16 1a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm4 4a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z"/></svg></div>
+      <div class="key k3">✦</div>
+      <div class="key k4">●</div>
     </div>
   </div>
 </section>
 
-<section class="faq band" id="faq">
+<section class="split">
   <div class="wrap">
-    <h2>Preguntas frecuentes</h2>
-    <div id="faqList"></div>
+    <div class="big rv">De tu cuarto</div>
+    <div class="big r rv"><span>al en vivo</span></div>
+    <div class="sub rv">
+      <span class="tag">Por qué esta guía</span>
+      <div class="cap">Sin meses de prueba y error: lo que funciona, explicado paso a paso y listo para copiar.</div>
+    </div>
   </div>
 </section>
 
-<section class="social band" id="redes">
+<section class="know" id="saber">
   <div class="wrap">
-    <h2>Sígueme en todas partes</h2>
-    <p class="sub">El mismo usuario en todas las plataformas: crispllay.</p>
-    <div class="nets" id="nets"></div>
+    <span class="tag">Antes de comprar la guía</span>
+    <div class="head" style="margin-top:14px"><h2 class="big rv">¿Qué necesitarás?</h2></div>
+    <div class="kgrid">
+      <div class="kcard rv">
+        <span class="tag">01</span>
+        <h3>Si juegas desde PC</h3>
+        <p>Tu PC debe tener buen rendimiento para jugar y hacer streaming al mismo tiempo. Necesitarás una buena tarjeta gráfica y un procesador capaz de soportar ambas tareas. Si tu equipo no cumple con estos requisitos, también puedes optar por una configuración de doble PC.</p>
+        <ul>
+          <li><b>01 ·</b> Una PC con buena tarjeta gráfica</li>
+          <li><b>02 ·</b> Un procesador de buen rendimiento</li>
+          <li><b>03 ·</b> O una segunda PC para realizar el streaming</li>
+        </ul>
+      </div>
+      <div class="kcard blue rv">
+        <span class="tag">02</span>
+        <h3>Si juegas desde consola</h3>
+        <p>¡Lo tienes un poco más fácil! Puedes conectar tu consola a una PC mediante una capturadora de video. Así, la consola se encarga del juego y la PC del streaming y la transmisión multiplataforma.</p>
+        <ul>
+          <li><b>01 ·</b> Tu consola (PlayStation, Xbox, etc.)</li>
+          <li><b>02 ·</b> Una capturadora de video</li>
+          <li><b>03 ·</b> Una PC con una tarjeta gráfica relativamente buena</li>
+        </ul>
+      </div>
+    </div>
   </div>
 </section>
 
-<footer class="band" style="padding-block:28px">
+<section class="buy" id="comprar">
+  <div class="left">
+    <span class="tag">Precio</span>
+    <h2 class="big rv">Empieza a transmitir como pro</h2>
+  </div>
+  <div class="panel">
+    <span class="tag">Stream Like a Pro · PDF</span>
+    <div class="price">$19.99<small>USD</small></div>
+    <p class="fine">Precio de ejemplo</p>
+    <ul>
+      <li>Ruta desde computadora</li>
+      <li>Ruta para consola con tu computadora</li>
+      <li>Configuraciones listas para copiar</li>
+      <li>Checklist antes de cada directo</li>
+    </ul>
+    <form id="buyForm" action="/api/checkout.php" method="POST"><button class="btn" id="buyBtn" type="submit">Comprar ahora</button></form>
+    <p id="buyMsg" role="status"></p>
+  </div>
+</section>
+
+<section class="faq" id="faq">
   <div class="wrap">
-    <span>© <span id="yr"></span> crispllay · Stream Like a Pro</span>
-    <span>¿Dudas? <a href="mailto:crispllay@gmail.com">crispllay@gmail.com</a></span>
+    <div class="head"><h2 class="big rv">Preguntas</h2><span class="tag">Lo que más me preguntan</span></div>
+    <div class="fgrid" id="faqList"></div>
+  </div>
+</section>
+
+<section class="social" id="redes">
+  <div class="nets" id="nets"></div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="word big" aria-hidden="true">crispllay</div>
+    <div class="row">
+      <span>© <span id="yr"></span> crispllay · Stream Like a Pro</span>
+      <span>¿Dudas? <a href="mailto:crispllay@gmail.com">crispllay@gmail.com</a></span>
+    </div>
   </div>
 </footer>
 
 <script>
 {
 const faq=[
-  ['¿Necesito una computadora cara?','No. La guía explica qué configuración usar según tu equipo, y si no tienes PC puedes hacer todo desde la consola.'],
-  ['¿Sirve para PlayStation, Xbox y Nintendo Switch?','Sí. PS5 y Xbox Series X|S pueden transmitir sin PC; para Switch la guía te enseña a usar una capturadora.'],
-  ['¿En qué plataformas puedo transmitir?','Twitch, Kick, YouTube y TikTok. La guía cubre cómo conectar cada una.'],
+  ['¿Necesito una computadora cara?','No. La guía explica qué configuración usar según el equipo que ya tienes.'],
+  ['¿En qué plataformas puedo transmitir?','Es multiplataforma: la guía te enseña a transmitir en varias plataformas a la vez.'],
   ['¿Es para principiantes?','Sí. Empieza desde cero, y si ya transmites, las secciones de audio, overlays y calidad te llevan al siguiente nivel.']
 ];
-document.getElementById('faqList').innerHTML=faq.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
+document.getElementById('faqList').innerHTML=faq.map((f,i)=>`<div class="rv"><span class="n">0${i+1}</span><h3>${f[0]}</h3><p>${f[1]}</p></div>`).join('');
 
 const nets=[
   ['Twitch','https://www.twitch.tv/crispllay','#9146ff','#fff','<path d="M8 4 4 12v28h10v6h6l6-6h8l12-12V4Zm34 22-7 7h-9l-6 6v-6h-8V8h30Z" fill="currentColor"/><path d="M30 14h4v11h-4zm-10 0h4v11h-4z" fill="currentColor"/>'],
-  ['TikTok','https://www.tiktok.com/@crispllay','#eef3ff','#0b0d12','<path d="M30 4h7a11 11 0 0 0 9 9v7a17 17 0 0 1-9-3v14a12 12 0 1 1-12-12v7a5 5 0 1 0 5 5Z" fill="currentColor"/>'],
-  ['Kick','https://kick.com/crispllay','#53fc18','#0b0d12','<path d="M6 6h12v10h4V12h4V8h4V6h12v12h-4v4h-4v4h4v4h4v12H30v-2h-4v-4h-4v-4h-4v10H6Z" fill="currentColor"/>'],
-  ['YouTube','https://www.youtube.com/@crispllay','#ff0033','#fff','<rect x="2" y="10" width="44" height="30" rx="9" fill="currentColor"/><path d="M20 18v14l12-7Z" fill="#ff0033"/>']
+  ['TikTok','https://www.tiktok.com/@crispllay','#eef3ff','#050608','<path d="M30 4h7a11 11 0 0 0 9 9v7a17 17 0 0 1-9-3v14a12 12 0 1 1-12-12v7a5 5 0 1 0 5 5Z" fill="currentColor"/>'],
+  ['Kick','https://kick.com/crispllay','#53fc18','#050608','<path d="M6 6h12v10h4V12h4V8h4V6h12v12h-4v4h-4v4h4v4h4v12H30v-2h-4v-4h-4v-4h-4v10H6Z" fill="currentColor"/>'],
+  ['YouTube','https://www.youtube.com/@crispllay','#ff0033','#fff','<rect x="2" y="10" width="44" height="30" rx="9" fill="currentColor"/><path d="M20 18v14l12-7Z" fill="var(--ink)"/>']
 ];
 document.getElementById('nets').innerHTML=nets.map(n=>`
-  <a class="net" href="${n[1]}" target="_blank" rel="noopener" style="background:${n[2]};color:${n[3]}">
+  <a class="net" href="${n[1]}" target="_blank" rel="noopener" style="--c:${n[2]};--t:${n[3]}">
     <svg viewBox="0 0 48 48" aria-hidden="true">${n[4]}</svg>
     <b>${n[0]}</b><span>@crispllay</span></a>`).join('');
 
 document.getElementById('yr').textContent=new Date().getFullYear();
 
-/* Pago: el formulario va a /api/checkout (Stripe). Aquí solo mostramos estado. */
 const f=document.getElementById('buyForm'),btn=document.getElementById('buyBtn'),msg=document.getElementById('buyMsg');
 f.addEventListener('submit',()=>{btn.disabled=true;btn.textContent='Abriendo pago seguro…'});
 addEventListener('pageshow',()=>{btn.disabled=false;btn.textContent='Comprar ahora'});
