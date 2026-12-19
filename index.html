@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Crispllay · Stream Like a Pro</title>
-<meta name="claude:search" content="Página de venta de la guía Stream Like a Pro de crispllay, que enseña a hacer stream desde una computadora y desde una consola. Muestra una ilustración de un setup de streaming, el temario de las dos rutas, los pasos de cero a en vivo, el precio y las redes de crispllay en Twitch, TikTok, Kick y YouTube. Es una landing page de producto digital, con una sección sobre crispllay con su foto. Estilo oscuro, fondo negro con azul y animaciones suaves.">
+<meta name="claude:search" content="Página de venta de la guía Stream Like a Pro de crispllay, que enseña a hacer stream desde una computadora y desde una consola. Muestra una ilustración de un setup de streaming, los pasos de cero a en vivo, el precio y las redes de crispllay en Twitch, TikTok, Kick y YouTube. Es una landing page de producto digital, con una sección sobre crispllay con su foto. Estilo oscuro, fondo negro con azul y animaciones suaves.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
@@ -15,8 +15,6 @@ html{scroll-behavior:smooth;scroll-padding-top:72px}
 /* animaciones */
 .btn{transition:transform .18s,box-shadow .18s}
 .btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px -8px rgba(61,123,255,.7)}
-.route{transition:transform .2s,box-shadow .2s}
-.route:hover{transform:translateY(-4px);box-shadow:0 16px 40px -18px var(--acc)}
 .hero h1,.hero .lead,.hero .ctas,.hero .paths,.hero .by{animation:up .7s both}
 .hero .by{animation-delay:.05s}.hero h1{animation-delay:.12s}.hero .lead{animation-delay:.22s}.hero .ctas{animation-delay:.32s}.hero .paths{animation-delay:.42s}
 .hero svg{animation:pop .9s .2s both}
@@ -30,7 +28,7 @@ html{scroll-behavior:smooth;scroll-padding-top:72px}
 @keyframes bob{50%{transform:translate(250px,386px)}}
 #liveTag{animation:ring 1.4s ease-in-out infinite}
 @supports(animation-timeline:view()){
-  .band:not(.hero) h2,.route,.step,.card,.net,details,.me>*{animation:up linear both;animation-timeline:view();animation-range:entry 0% entry 40%}
+  .band:not(.hero) h2,.step,.card,.net,details,.me>*{animation:up linear both;animation-timeline:view();animation-range:entry 0% entry 40%}
 }
 /* sobre mí */
 .me{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:center}
@@ -84,18 +82,6 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
 .paths span{border:2px solid var(--line);border-radius:999px;padding:6px 14px}
 @media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
 
-/* two routes */
-.routes .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:36px}
-.route{background:var(--ink2);border-radius:20px;padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;gap:18px}
-.route header{display:flex;align-items:center;gap:16px}
-.route header svg{flex:none;width:64px;height:64px}
-.route .tag{color:var(--acc);font-weight:800}
-.route ol{margin:0;padding:0;list-style:none;display:grid;gap:14px}
-.route li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;border-top:1px solid var(--line);padding-top:14px}
-.route li b{display:block}
-.route li span{color:var(--mute);font-size:16px}
-.route li em{font-style:normal;width:34px;height:34px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font:400 15px "Archivo Black",sans-serif}
-@media(max-width:860px){.routes .grid{grid-template-columns:minmax(0,1fr)}}
 .sub{color:var(--mute);max-width:60ch;margin-top:14px}
 
 /* steps */
@@ -157,7 +143,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
   <div class="wrap">
     <a class="logo" href="#top"><b></b>crispllay</a>
     <ul>
-      <li><a href="#rutas">La guía</a></li>
       <li><a href="#pasos">Pasos</a></li>
       <li><a href="#sobre-mi">Sobre mí</a></li>
       <li><a href="#faq">Preguntas</a></li>
@@ -175,7 +160,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
       <p class="lead">Todo lo que necesitas para salir en vivo con calidad de profesional, desde tu computadora o directo desde tu consola.</p>
       <div class="ctas">
         <a class="btn" href="#comprar">Quiero la guía</a>
-        <a class="btn alt" href="#rutas">Ver qué incluye</a>
+        <a class="btn alt" href="#pasos">Ver cómo funciona</a>
       </div>
       <div class="paths"><span>Desde computadora</span><span>Desde consola</span></div>
     </div>
@@ -267,14 +252,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
   </div>
 </header>
 
-<section class="routes band" id="rutas">
-  <div class="wrap">
-    <h2>Dos rutas, un mismo resultado: un stream que se ve pro</h2>
-    <p class="sub">Elige cómo vas a transmitir. La guía te lleva paso a paso en las dos, desde la instalación hasta tu primer directo en Twitch, Kick, YouTube o TikTok.</p>
-    <div class="grid" id="routeGrid"></div>
-  </div>
-</section>
-
 <section class="band" id="pasos" style="background:var(--ink2)">
   <div class="wrap">
     <h2>De cero a en vivo en cinco pasos</h2>
@@ -340,32 +317,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
 
 <script>
 {
-const routes=[
-  {tag:'Ruta 1',title:'Desde la computadora',icon:'<svg viewBox="0 0 64 64"><rect x="4" y="8" width="56" height="36" rx="5" fill="#3d7bff"/><rect x="9" y="13" width="46" height="26" rx="2" fill="#0b0d12"/><rect x="26" y="44" width="12" height="8" fill="#a9b4c8"/><rect x="16" y="52" width="32" height="5" rx="2.5" fill="#a9b4c8"/></svg>',
-   items:[
-    ['Qué PC necesitas','Procesador, tarjeta gráfica y RAM: qué importa de verdad y qué no.'],
-    ['OBS Studio de cero','Instalación, escenas, fuentes y cómo capturar tu juego, cámara y pantalla.'],
-    ['Configuración de salida','Codificador NVENC o x264, bitrate, resolución y fotogramas según tu internet.'],
-    ['Audio limpio','Micrófono, supresión de ruido, puerta de ruido y compresor para sonar como radio.'],
-    ['Overlays y alertas','Diseño de tu escena, alertas de seguidores, chat en pantalla y fuentes de navegador.'],
-    ['Conectar tus plataformas','Clave de transmisión de Twitch, Kick y YouTube, y cómo salir en TikTok LIVE.']
-  ]},
-  {tag:'Ruta 2',title:'Desde la consola',icon:'<svg viewBox="0 0 64 64"><path d="M6 26 Q6 14 18 14 H46 Q58 14 58 26 L61 44 Q62 54 53 54 Q47 54 44 46 H20 Q17 54 11 54 Q2 54 3 44Z" fill="#3d7bff"/><rect x="13" y="26" width="13" height="4" rx="1" fill="#0b0d12"/><rect x="17.5" y="21.5" width="4" height="13" rx="1" fill="#0b0d12"/><circle cx="45" cy="24" r="3" fill="#0b0d12"/><circle cx="45" cy="34" r="3" fill="#0b0d12"/><circle cx="40" cy="29" r="3" fill="#0b0d12"/><circle cx="50" cy="29" r="3" fill="#0b0d12"/></svg>',
-   items:[
-    ['Transmitir directo en PS5','Vincula Twitch o YouTube desde el botón Crear y sal en vivo sin PC.'],
-    ['Transmitir directo en Xbox','Usa la app de Twitch en Xbox Series X|S y configura cámara y micrófono.'],
-    ['Nintendo Switch y capturadoras','Switch no transmite sola: cómo elegir y conectar una capturadora HDMI.'],
-    ['Capturadora + OBS','El salto de calidad: juego de consola con overlays, alertas y escenas de PC.'],
-    ['Audio del juego y del chat','Separar el audio del juego, del party chat y tu voz para que todo se escuche.'],
-    ['Cámara y luz','Facecam con lo que ya tienes, encuadre e iluminación que no deslumbra.']
-  ]}
-];
-document.getElementById('routeGrid').innerHTML=routes.map(r=>`
-  <article class="route">
-    <header>${r.icon}<div><div class="tag">${r.tag}</div><h3>${r.title}</h3></div></header>
-    <ol>${r.items.map((it,i)=>`<li><em>${i+1}</em><div><b>${it[0]}</b><span>${it[1]}</span></div></li>`).join('')}</ol>
-  </article>`).join('');
-
 const steps=[
   ['Elige tu ruta','Computadora, consola o las dos combinadas.'],
   ['Prepara el equipo','Mide tu internet y ajusta lo que ya tienes.'],
