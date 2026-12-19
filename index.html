@@ -29,10 +29,8 @@ html{scroll-behavior:smooth;scroll-padding-top:72px}
 #pad{animation:bob 3.5s ease-in-out infinite}
 @keyframes bob{50%{transform:translate(250px,386px)}}
 #liveTag{animation:ring 1.4s ease-in-out infinite}
-.fill{animation:grow 1.2s cubic-bezier(.2,.8,.2,1) both}
-@keyframes grow{from{width:0}}
 @supports(animation-timeline:view()){
-  .band:not(.hero) h2,.route,.bar,.step,.card,.net,details,.me>*{animation:up linear both;animation-timeline:view();animation-range:entry 0% entry 40%}
+  .band:not(.hero) h2,.route,.step,.card,.net,details,.me>*{animation:up linear both;animation-timeline:view();animation-range:entry 0% entry 40%}
 }
 /* sobre mí */
 .me{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:center}
@@ -100,19 +98,6 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
 @media(max-width:860px){.routes .grid{grid-template-columns:minmax(0,1fr)}}
 .sub{color:var(--mute);max-width:60ch;margin-top:14px}
 
-/* specs */
-.specs{background:var(--ink2)}
-.specs .sub{color:var(--mute)}
-.bars{display:grid;gap:18px;margin-top:32px}
-.bar{display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr);gap:16px;align-items:center}
-.bar .t{font-weight:800}
-.bar .t small{display:block;font-weight:400;font-size:14px;color:var(--mute)}
-.track{background:#0b0d12;border-radius:8px;height:44px;position:relative;overflow:hidden}
-.fill{height:100%;background:#24427f;border-radius:8px;display:flex;align-items:center;justify-content:flex-end;padding-right:12px;color:var(--cream);font-weight:800;font-size:15px;white-space:nowrap}
-.fill.hot{background:var(--acc);color:#fff;box-shadow:0 0 20px rgba(61,123,255,.6)}
-@media(max-width:600px){.bar{grid-template-columns:minmax(0,1fr);gap:6px}}
-.note{font-size:14px;color:var(--mute);margin-top:18px}
-
 /* steps */
 .steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:36px;counter-reset:s}
 .step{padding:22px 18px 0 0;border-top:4px solid var(--line);position:relative}
@@ -173,7 +158,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
     <a class="logo" href="#top"><b></b>crispllay</a>
     <ul>
       <li><a href="#rutas">La guía</a></li>
-      <li><a href="#equipo">Equipo</a></li>
       <li><a href="#pasos">Pasos</a></li>
       <li><a href="#sobre-mi">Sobre mí</a></li>
       <li><a href="#faq">Preguntas</a></li>
@@ -291,16 +275,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
   </div>
 </section>
 
-<section class="specs band" id="equipo">
-  <div class="wrap">
-    <h2>La velocidad de subida es lo primero que hay que revisar</h2>
-    <p class="sub">Antes de comprar una cámara o un micrófono, mide tu internet. Esto es lo que necesitas de subida para cada calidad, con margen para que el stream no se corte.</p>
-    <div class="bars" id="bars"></div>
-    <p class="note">Cifras aproximadas basadas en las recomendaciones públicas de Twitch y YouTube para H.264; la guía explica cómo ajustarlas a tu conexión.</p>
-  </div>
-</section>
-
-<section class="band" id="pasos">
+<section class="band" id="pasos" style="background:var(--ink2)">
   <div class="wrap">
     <h2>De cero a en vivo en cinco pasos</h2>
     <p class="sub">El orden que sigue la guía, tanto en computadora como en consola.</p>
@@ -390,17 +365,6 @@ document.getElementById('routeGrid').innerHTML=routes.map(r=>`
     <header>${r.icon}<div><div class="tag">${r.tag}</div><h3>${r.title}</h3></div></header>
     <ol>${r.items.map((it,i)=>`<li><em>${i+1}</em><div><b>${it[0]}</b><span>${it[1]}</span></div></li>`).join('')}</ol>
   </article>`).join('');
-
-const bars=[
-  ['720p a 30 fps','Ideal para empezar',3000],
-  ['720p a 60 fps','Juegos rápidos',4500],
-  ['1080p a 60 fps','Calidad pro en Twitch',6000],
-  ['1440p a 60 fps','YouTube en alta',12000,1]
-];
-const max=13000;
-document.getElementById('bars').innerHTML=bars.map(b=>`
-  <div class="bar"><div class="t">${b[0]}<small>${b[1]}</small></div>
-  <div class="track"><div class="fill${b[3]?' hot':''}" style="width:${Math.max(28,b[2]/max*100)}%">${(b[2]/1000).toLocaleString('es')} Mbps</div></div></div>`).join('');
 
 const steps=[
   ['Elige tu ruta','Computadora, consola o las dos combinadas.'],
