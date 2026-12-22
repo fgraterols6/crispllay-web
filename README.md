@@ -7,6 +7,9 @@ index.html          la página de venta
 gracias.html        página después de pagar
 api/checkout.php    crea el pago en Stripe y manda al comprador a pagar
 api/webhook.php     Stripe avisa del pago → se envía el PDF por correo
+api/session.php     el mismo pago, mostrado dentro de crispllay.com
+admin/              panel de pedidos con gráfica (contraseña: ADMIN_PASSWORD)
+medir.js            Google Analytics (pega ahí el ID G-...)
 api/_lib.php        funciones compartidas (no se puede abrir desde el navegador)
 config.example.php  plantilla de llaves (las reales NO van en GitHub)
 .htaccess           HTTPS y bloqueo de archivos internos

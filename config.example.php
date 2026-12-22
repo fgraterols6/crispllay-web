@@ -11,6 +11,11 @@
 return [
     // Stripe → Developers → API keys
     'STRIPE_SECRET_KEY'     => 'sk_test_xxx',
+    // La clave publicable (pk_...). Muestra el pago dentro de crispllay.com;
+    // sin ella, el pago se abre en la página de Stripe.
+    'STRIPE_PUBLISHABLE_KEY' => 'pk_test_xxx',
+    // Contraseña de crispllay.com/admin, de 12 caracteres o más
+    'ADMIN_PASSWORD'        => '',
     // Stripe → Developers → Webhooks → tu endpoint → Signing secret
     'STRIPE_WEBHOOK_SECRET' => 'whsec_xxx',
     // Resend → API Keys

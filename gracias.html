@@ -23,6 +23,7 @@ a.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;marg
 a.btn:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){main{animation:none}}
 </style>
+<script src="/medir.js"></script>
 </head>
 <body>
 <main>
@@ -32,5 +33,15 @@ a.btn:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
   <p>Si no la ves, revisa la carpeta de spam o promociones. ¿Sigue sin llegar? Escríbeme a <b>crispllay@gmail.com</b>.</p>
   <a class="btn" href="/#redes">Sígueme en mis redes</a>
 </main>
+<script>
+{
+// Una sola vez por compra, aunque recarguen la página.
+const id=new URLSearchParams(location.search).get('session_id')||'';
+if(/^cs_live_/.test(id)&&!localStorage.getItem('compra-'+id)){
+  localStorage.setItem('compra-'+id,'1');
+  window.track?.('purchase',{transaction_id:id.slice(-24),currency:'USD',value:19.99,items:[{item_id:'stream-like-a-pro',item_name:'Stream Like a Pro',price:19.99,quantity:1}]});
+}
+}
+</script>
 </body>
 </html>

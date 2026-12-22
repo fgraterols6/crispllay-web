@@ -130,6 +130,12 @@ nav .btn{padding:10px 14px}
 .panel button{cursor:pointer;width:100%;justify-content:center;padding:18px;font-size:13px;border-color:#fff;background:#fff;color:var(--acc2)}
 .panel button:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
 .panel button:disabled{opacity:.7;cursor:wait}
+#pago{border:0;margin:auto;padding:0;width:min(1000px,100vw);height:min(900px,100dvh);max-width:none;max-height:none;background:#fff;color:#111;border-radius:6px}
+#pago::backdrop{background:rgba(5,6,8,.82)}
+#pago .top{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:8px 8px 8px 20px;background:#fff;border-bottom:1px solid #dde2ec;font-weight:800}
+#pago .top button{border:0;background:none;color:#111;font:inherit;min-height:44px;padding:0 14px;cursor:pointer;text-decoration:underline}
+#checkout{padding:16px 0}
+@media(max-width:700px){#pago{height:100dvh;border-radius:0}}
 #buyMsg{margin-top:12px;font-weight:700;font-size:13px}
 @media(max-width:900px){.buy{grid-template-columns:1fr}.buy .left{border-right:0;padding:70px 24px 40px}.panel{padding:44px 24px}}
 
@@ -175,6 +181,7 @@ footer .row a{color:var(--cream)}
 }
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
 </style>
+<script src="/medir.js"></script>
 </head>
 <body>
 
@@ -282,6 +289,7 @@ footer .row a{color:var(--cream)}
     </ul>
     <form id="buyForm" action="/api/checkout.php" method="POST"><button class="btn" id="buyBtn" type="submit">Comprar ahora</button></form>
     <p id="buyMsg" role="status"></p>
+    <dialog id="pago" aria-label="Pago"><div class="top"><span>Pago seguro con Stripe</span><button type="button" id="pagoX">Cerrar</button></div><div id="checkout"></div></dialog>
   </div>
 </section>
 
@@ -329,8 +337,35 @@ document.getElementById('nets').innerHTML=nets.map(n=>`
 document.getElementById('yr').textContent=new Date().getFullYear();
 
 const f=document.getElementById('buyForm'),btn=document.getElementById('buyBtn'),msg=document.getElementById('buyMsg');
-f.addEventListener('submit',()=>{btn.disabled=true;btn.textContent='Abriendo pago seguro…'});
-addEventListener('pageshow',()=>{btn.disabled=false;btn.textContent='Comprar ahora'});
+const caja=document.getElementById('pago');
+let pago=null;
+const listo=()=>{btn.disabled=false;btn.textContent='Comprar ahora'};
+const cargarStripe=()=>new Promise((ok,no)=>{
+  if(window.Stripe)return ok();
+  const s=document.createElement('script');s.src='https://js.stripe.com/endive/stripe.js';s.onload=ok;s.onerror=no;document.head.appendChild(s);
+});
+f.addEventListener('submit',async e=>{
+  e.preventDefault();
+  btn.disabled=true;btn.textContent='Abriendo pago seguro…';msg.textContent='';
+  window.track?.('begin_checkout',{currency:'USD',value:19.99,items:[{item_id:'stream-like-a-pro',item_name:'Stream Like a Pro',price:19.99,quantity:1}]});
+  try{
+    const r=await fetch('/api/session.php',{method:'POST'});
+    if(!r.ok)throw 0;
+    const d=await r.json();
+    await cargarStripe();
+    pago=await Stripe(d.publishableKey).createEmbeddedCheckoutPage({fetchClientSecret:async()=>d.clientSecret});
+    caja.showModal();
+    pago.mount('#checkout');
+    listo();
+  }catch(_){
+    // Si el pago integrado no está disponible, abre la página de Stripe.
+    if(caja.open)caja.close();
+    f.submit();
+  }
+});
+document.getElementById('pagoX').addEventListener('click',()=>caja.close());
+caja.addEventListener('close',()=>{if(pago){pago.destroy();pago=null}});
+addEventListener('pageshow',listo);
 if(new URLSearchParams(location.search).get('pago')==='error')msg.textContent='No pudimos abrir el pago. Intenta de nuevo en un momento.';
 }
 </script>
