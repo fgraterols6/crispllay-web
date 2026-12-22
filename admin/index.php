@@ -81,7 +81,7 @@ function pedidos(): array {
             $cobro = is_array($pi) && is_array($pi['latest_charge'] ?? null) ? $pi['latest_charge'] : [];
             $out[] = [
                 'fecha' => (int) $s['created'],
-                'nombre' => (string) ($s['customer_details']['name'] ?? ''),
+                'nombre' => (string) ($s['customer_details']['name'] ?? $s['customer_details']['individual_name'] ?? $cobro['billing_details']['name'] ?? ''),
                 'correo' => (string) ($s['customer_details']['email'] ?? ''),
                 'pais' => (string) ($s['customer_details']['address']['country'] ?? ''),
                 'total' => (int) $s['amount_total'],
