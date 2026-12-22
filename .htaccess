@@ -2,6 +2,9 @@ Options -Indexes
 
 # Forzar HTTPS
 RewriteEngine On
+# www lleva a crispllay.com (Apple Pay está registrado solo ahí)
+RewriteCond %{HTTP_HOST} ^www\.crispllay\.com$ [NC]
+RewriteRule ^ https://crispllay.com%{REQUEST_URI} [L,R=301]
 RewriteCond %{HTTPS} !=on
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
