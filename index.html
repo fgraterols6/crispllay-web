@@ -356,7 +356,7 @@ const cargarStripe=()=>new Promise((ok,no)=>{
 });
 const medirPago=()=>window.track?.('begin_checkout',{currency:'USD',value:19.99,items:[{item_id:'stream-like-a-pro',item_name:'Stream Like a Pro',price:19.99,quantity:1}]});
 
-// Pago dentro de la página: Apple Pay, Google Pay y Link con un toque, o tarjeta.
+// Pago dentro de la página: Apple Pay y Google Pay con un toque, o tarjeta.
 async function montarPago(){
   const r=await fetch('/api/session.php',{method:'POST'});
   if(!r.ok)throw new Error('session '+r.status);
@@ -385,7 +385,7 @@ async function montarPago(){
     pagarBtn.disabled=false;pagarBtn.textContent=texto;
   };
 
-  const express=checkout.createExpressCheckoutElement({buttonHeight:50});
+  const express=checkout.createExpressCheckoutElement({buttonHeight:50,paymentMethods:{link:'never'}});
   const mostrar=m=>{document.getElementById('rapido').hidden=!(m&&Object.values(m).some(Boolean))};
   express.on('ready',e=>{if(e&&'availablePaymentMethods' in e)mostrar(e.availablePaymentMethods)});
   express.on('availablepaymentmethodschange',e=>mostrar(e.paymentMethods));
