@@ -7,7 +7,14 @@ function cfg(string $key, $default = null) {
     static $c = null;
     if ($c === null) {
         $file = getenv('CRISPLLAY_CONFIG') ?: dirname(__DIR__, 2) . '/crispllay-config.php';
-        $c = is_file($file) ? (require $file) : [];
+        try {
+            $c = is_file($file) ? (require $file) : [];
+        } catch (ParseError $e) {
+            // Solo el número de línea: el mensaje de PHP podría incluir una llave.
+            http_response_code(500);
+            exit('crispllay-config.php tiene un error de escritura cerca de la línea ' . $e->getLine());
+        }
+        if (!is_array($c)) $c = [];
     }
     return $c[$key] ?? getenv($key) ?: $default;
 }

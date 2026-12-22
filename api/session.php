@@ -1,13 +1,16 @@
 <?php
 // POST /api/session.php
-// Crea el pago para mostrarlo dentro de crispllay.com (Stripe Checkout integrado).
+// Crea el pago para mostrarlo dentro de crispllay.com (Apple Pay, Google Pay, Link y tarjeta).
 // Si algo falla, la página usa api/checkout.php, que abre el pago en Stripe.
 require __DIR__ . '/_lib.php';
 
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 
-$pk = (string) cfg('STRIPE_PUBLISHABLE_KEY', '');
+// Clave publicable (pk_live_...). Es pública: el navegador la necesita para mostrar el pago.
+const PK_PUBLICA = '';
+
+$pk = (string) cfg('STRIPE_PUBLISHABLE_KEY', PK_PUBLICA);
 if ($_SERVER['REQUEST_METHOD'] !== 'POST' || strpos($pk, 'pk_') !== 0) {
     http_response_code(404);
     echo '{"error":"no disponible"}';
@@ -25,7 +28,7 @@ $site = rtrim(cfg('SITE_URL', 'https://crispllay.com'), '/');
     ],
     http_build_query([
         'mode' => 'payment',
-        'ui_mode' => 'embedded_page',
+        'ui_mode' => 'elements',
         // Mismo precio que en checkout.php e index.html, en centavos.
         'line_items' => [[
             'quantity' => 1,
@@ -39,7 +42,6 @@ $site = rtrim(cfg('SITE_URL', 'https://crispllay.com'), '/');
             ],
         ]],
         'customer_creation' => 'always',
-        'allow_promotion_codes' => 'true',
         'locale' => 'es',
         'return_url' => "$site/gracias.html?session_id={CHECKOUT_SESSION_ID}",
         'metadata' => ['producto' => 'stream-like-a-pro'],
