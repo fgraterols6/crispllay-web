@@ -130,12 +130,15 @@ nav .btn{padding:10px 14px}
 .panel button{cursor:pointer;width:100%;justify-content:center;padding:18px;font-size:13px;border-color:#fff;background:#fff;color:var(--acc2)}
 .panel button:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
 .panel button:disabled{opacity:.7;cursor:wait}
-#pago{border:0;margin:auto;padding:0;width:min(1000px,100vw);height:min(900px,100dvh);max-width:none;max-height:none;background:#fff;color:#111;border-radius:6px}
-#pago::backdrop{background:rgba(5,6,8,.82)}
-#pago .top{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:8px 8px 8px 20px;background:#fff;border-bottom:1px solid #dde2ec;font-weight:800}
-#pago .top button{border:0;background:none;color:#111;font:inherit;min-height:44px;padding:0 14px;cursor:pointer;text-decoration:underline}
-#checkout{padding:16px 0}
-@media(max-width:700px){#pago{height:100dvh;border-radius:0}}
+#pagar{background:var(--ink);border-radius:6px;padding:20px;color:var(--cream)}
+#pagar .o{display:flex;align-items:center;gap:12px;margin:18px 0;font-size:13px;color:var(--mute)}
+#pagar .o::before,#pagar .o::after{content:"";flex:1;height:1px;background:var(--line)}
+#pagar label{display:block;font-size:14px;font-weight:500;margin-bottom:6px}
+#pagar input{width:100%;min-height:46px;padding:0 12px;margin-bottom:14px;border:1px solid #3a4560;border-radius:5px;background:#10141d;color:var(--cream);font:500 16px "Inter Tight",sans-serif}
+#pagar input:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+#pagar button{margin-top:18px;border-color:var(--acc2);background:var(--acc2);color:#fff}
+#pagar button:hover{background:var(--cream);border-color:var(--cream);color:var(--ink)}
+#pagar[hidden],#buyForm[hidden],#rapido[hidden]{display:none}
 #buyMsg{margin-top:12px;font-weight:700;font-size:13px}
 @media(max-width:900px){.buy{grid-template-columns:1fr}.buy .left{border-right:0;padding:70px 24px 40px}.panel{padding:44px 24px}}
 
@@ -288,8 +291,14 @@ footer .row a{color:var(--cream)}
       <li>Checklist antes de cada directo</li>
     </ul>
     <form id="buyForm" action="/api/checkout.php" method="POST"><button class="btn" id="buyBtn" type="submit">Comprar ahora</button></form>
+    <form id="pagar" hidden>
+      <div id="rapido" hidden><div id="express"></div><div class="o">o paga con tarjeta</div></div>
+      <label for="correo">Correo donde te llega la guía</label>
+      <input id="correo" type="email" autocomplete="email" required placeholder="tu@correo.com">
+      <div id="tarjeta"></div>
+      <button class="btn" id="pagarBtn" type="submit">Pagar</button>
+    </form>
     <p id="buyMsg" role="status"></p>
-    <dialog id="pago" aria-label="Pago"><div class="top"><span>Pago seguro con Stripe</span><button type="button" id="pagoX">Cerrar</button></div><div id="checkout"></div></dialog>
   </div>
 </section>
 
@@ -337,34 +346,70 @@ document.getElementById('nets').innerHTML=nets.map(n=>`
 document.getElementById('yr').textContent=new Date().getFullYear();
 
 const f=document.getElementById('buyForm'),btn=document.getElementById('buyBtn'),msg=document.getElementById('buyMsg');
-const caja=document.getElementById('pago');
-let pago=null;
+const pagar=document.getElementById('pagar'),pagarBtn=document.getElementById('pagarBtn'),correo=document.getElementById('correo');
 const listo=()=>{btn.disabled=false;btn.textContent='Comprar ahora'};
 const cargarStripe=()=>new Promise((ok,no)=>{
   if(window.Stripe)return ok();
   const s=document.createElement('script');s.src='https://js.stripe.com/endive/stripe.js';s.onload=ok;s.onerror=no;document.head.appendChild(s);
 });
+const medirPago=()=>window.track?.('begin_checkout',{currency:'USD',value:19.99,items:[{item_id:'stream-like-a-pro',item_name:'Stream Like a Pro',price:19.99,quantity:1}]});
+
+// Pago dentro de la página: Apple Pay, Google Pay y Link con un toque, o tarjeta.
+async function montarPago(){
+  const r=await fetch('/api/session.php',{method:'POST'});
+  if(!r.ok)throw new Error('session '+r.status);
+  const d=await r.json();
+  await cargarStripe();
+  const checkout=Stripe(d.publishableKey,{locale:'es'}).initCheckoutElementsSdk({
+    clientSecret:d.clientSecret,
+    elementsOptions:{appearance:{theme:'night',variables:{colorPrimary:'#3d7bff',colorBackground:'#10141d',colorText:'#eef3ff',borderRadius:'5px'}}}
+  });
+  const res=await checkout.loadActions();
+  if(res.type!=='success')throw new Error('stripe');
+  const {actions}=res;
+  const total=actions.getSession().total.total.amount;
+  const texto='Pagar '+total;
+
+  const confirmar=async opciones=>{
+    msg.textContent='';pagarBtn.disabled=true;pagarBtn.textContent='Procesando…';
+    medirPago();
+    try{
+      // Si el pago sale bien, Stripe lleva al comprador a gracias.html.
+      const x=await actions.confirm(opciones);
+      if(x?.type==='error')msg.textContent=x.error?.message||'No se pudo completar el pago. Intenta de nuevo.';
+      else return;
+    }catch(e){console.error(e);msg.textContent='No se pudo completar el pago. Intenta de nuevo.'}
+    pagarBtn.disabled=false;pagarBtn.textContent=texto;
+  };
+
+  const express=checkout.createExpressCheckoutElement({buttonHeight:50});
+  const mostrar=m=>{document.getElementById('rapido').hidden=!(m&&Object.values(m).some(Boolean))};
+  express.on('ready',e=>{if(e&&'availablePaymentMethods' in e)mostrar(e.availablePaymentMethods)});
+  express.on('availablepaymentmethodschange',e=>mostrar(e.paymentMethods));
+  express.on('confirm',e=>confirmar({expressCheckoutConfirmEvent:e}));
+  const tarjeta=checkout.createPaymentElement({wallets:{applePay:'never',googlePay:'never',link:'never'}});
+  pagar.addEventListener('submit',e=>{e.preventDefault();confirmar({email:correo.value.trim()})});
+
+  // Stripe necesita que el contenedor sea visible para medir los botones.
+  pagarBtn.textContent=texto;
+  document.getElementById('rapido').hidden=false;
+  pagar.hidden=false;f.hidden=true;
+  express.mount('#express');
+  tarjeta.mount('#tarjeta');
+}
+let pago=null;
+const prepararPago=()=>pago??=montarPago();
+new IntersectionObserver((v,o)=>{
+  if(v.some(x=>x.isIntersecting)){o.disconnect();prepararPago().catch(e=>console.warn('Pago integrado no disponible:',e.message))}
+},{rootMargin:'500px'}).observe(document.getElementById('comprar'));
+
 f.addEventListener('submit',async e=>{
   e.preventDefault();
   btn.disabled=true;btn.textContent='Abriendo pago seguro…';msg.textContent='';
-  window.track?.('begin_checkout',{currency:'USD',value:19.99,items:[{item_id:'stream-like-a-pro',item_name:'Stream Like a Pro',price:19.99,quantity:1}]});
-  try{
-    const r=await fetch('/api/session.php',{method:'POST'});
-    if(!r.ok)throw 0;
-    const d=await r.json();
-    await cargarStripe();
-    pago=await Stripe(d.publishableKey).createEmbeddedCheckoutPage({fetchClientSecret:async()=>d.clientSecret});
-    caja.showModal();
-    pago.mount('#checkout');
-    listo();
-  }catch(_){
-    // Si el pago integrado no está disponible, abre la página de Stripe.
-    if(caja.open)caja.close();
-    f.submit();
-  }
+  try{await prepararPago()}
+  // Si el pago integrado no está disponible, abre la página de Stripe.
+  catch(_){medirPago();f.submit()}
 });
-document.getElementById('pagoX').addEventListener('click',()=>caja.close());
-caja.addEventListener('close',()=>{if(pago){pago.destroy();pago=null}});
 addEventListener('pageshow',listo);
 if(new URLSearchParams(location.search).get('pago')==='error')msg.textContent='No pudimos abrir el pago. Intenta de nuevo en un momento.';
 }
