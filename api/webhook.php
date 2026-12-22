@@ -10,6 +10,33 @@ function respond(int $code, string $msg) {
     return $code;
 }
 
+function dinero(int $centavos, string $moneda): string {
+    $n = number_format($centavos / 100, 2);
+    return $moneda === 'usd' ? '$' . $n . ' USD' : $n . ' ' . strtoupper($moneda);
+}
+
+// Aviso de venta para crispllay. Si falla no pasa nada: el comprador ya tiene su guía.
+// El correo que lo recibe está en crispllay-avisos.txt, arriba de public_html.
+function avisar_venta(array $session, string $email, string $name, array $datos): void {
+    $para = trim((string) @file_get_contents(dirname(__DIR__, 2) . '/crispllay-avisos.txt'));
+    if (!filter_var($para, FILTER_VALIDATE_EMAIL)) {
+        error_log('webhook: falta el correo en crispllay-avisos.txt');
+        return;
+    }
+    [$status, $res] = http_post('https://api.resend.com/emails', [
+        'Authorization: Bearer ' . cfg('RESEND_API_KEY'),
+        'Content-Type: application/json',
+        'Idempotency-Key: venta-' . ($session['id'] ?? ''),
+    ], json_encode([
+        'from' => cfg('EMAIL_FROM', 'crispllay <guia@crispllay.com>'),
+        'to' => [$para],
+        'reply_to' => $email,
+        'subject' => 'Nueva venta: ' . html_entity_decode($datos['{{total}}'], ENT_QUOTES, 'UTF-8') . ($name !== '' ? ' · ' . preg_replace('/\s+/', ' ', $name) : ''),
+        'html' => strtr((string) file_get_contents(__DIR__ . '/email-venta.html'), $datos),
+    ]));
+    if ($status < 200 || $status >= 300) error_log("webhook: aviso de venta $status " . json_encode($res));
+}
+
 function handle_webhook(string $raw, string $sig) {
     if (!stripe_verify($raw, $sig, (string) cfg('STRIPE_WEBHOOK_SECRET'))) {
         error_log('webhook: firma inválida');
@@ -36,15 +63,15 @@ function handle_webhook(string $raw, string $sig) {
         return respond(500, 'Falta el PDF'); // Stripe reintenta más tarde
     }
 
-    $name = trim((string) ($session['customer_details']['name'] ?? ''));
-    $hola = $name !== '' ? 'Hola ' . esc(explode(' ', $name)[0]) . ',' : 'Hola,';
-    $html = '<div style="font-family:Arial,sans-serif;background:#0b0d12;color:#eef3ff;padding:32px;border-radius:16px;max-width:560px">'
-        . '<h1 style="margin:0 0 12px;font-size:26px">¡Gracias por tu compra!</h1>'
-        . '<p style="color:#a9b4c8;font-size:16px;line-height:1.5">' . $hola . ' aquí tienes tu guía <b style="color:#eef3ff">Stream Like a Pro</b> en PDF, adjunta a este correo.</p>'
-        . '<p style="color:#a9b4c8;font-size:16px;line-height:1.5">Empieza por la ruta que vas a usar, computadora o consola, y nos vemos en el chat.</p>'
-        . '<p style="margin-top:24px;color:#3d7bff;font-weight:bold">— crispllay</p>'
-        . '<p style="color:#a9b4c8;font-size:15px;line-height:1.5">¿Dudas o no te llegó el PDF? Responde a este correo o escríbeme a <a href="mailto:crispllay@gmail.com" style="color:#3d7bff">crispllay@gmail.com</a>.</p>'
-        . '<p style="color:#6b7890;font-size:13px">Twitch · Kick · YouTube · TikTok: @crispllay</p></div>';
+    $name = trim((string) ($session['customer_details']['name'] ?? $session['customer_details']['individual_name'] ?? ''));
+    $datos = [
+        '{{hola}}' => $name !== '' ? 'Hola ' . esc(explode(' ', $name)[0]) . ',' : 'Hola,',
+        '{{nombre}}' => $name !== '' ? esc($name) : 'Sin nombre',
+        '{{correo}}' => esc($email),
+        '{{pais}}' => esc((string) ($session['customer_details']['address']['country'] ?? '')) ?: 'Sin dato',
+        '{{total}}' => esc(dinero((int) ($session['amount_total'] ?? 0), (string) ($session['currency'] ?? 'usd'))),
+    ];
+    $html = strtr((string) file_get_contents(__DIR__ . '/email-comprador.html'), $datos);
 
     [$status, $res] = http_post('https://api.resend.com/emails', [
         'Authorization: Bearer ' . cfg('RESEND_API_KEY'),
@@ -65,6 +92,7 @@ function handle_webhook(string $raw, string $sig) {
         error_log("webhook: Resend $status " . json_encode($res));
         return respond(500, 'Error enviando correo'); // Stripe reintenta
     }
+    avisar_venta($session, $email, $name, $datos);
     return respond(200, 'ok');
 }
 
