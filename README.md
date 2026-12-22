@@ -42,11 +42,11 @@ Desde ahí, cada `git push` a `main` actualiza crispllay.com.
 Hazlo primero en **modo de prueba** de Stripe y luego repite con las llaves reales.
 
 1. **PDF**: súbelo con el Administrador de archivos a `domains/crispllay.com/guia-stream-like-a-pro.pdf`.
-2. **Stripe**: Product catalog → Add product → "Stream Like a Pro", pago único con tu precio. Copia el **Price ID** y en Developers → API keys la **Secret key**.
+2. **Stripe**: Developers → API keys, copia la **Secret key**. No hace falta crear un producto: el nombre y el precio ($19.99) están en `api/checkout.php`.
 3. **Resend**: crea la cuenta, Domains → agrega `crispllay.com` y pon en Hostinger (DNS) los registros que te da. Crea una **API key**.
 4. **Stripe webhook**: Developers → Webhooks → Add endpoint `https://crispllay.com/api/webhook.php`, eventos `checkout.session.completed` y `checkout.session.async_payment_succeeded`. Copia el **Signing secret**.
 5. **Llaves**: en el Administrador de archivos crea `domains/crispllay.com/crispllay-config.php` con el contenido de `config.example.php` y tus valores.
 6. **Prueba**: compra con la tarjeta `4242 4242 4242 4242`, fecha futura y cualquier CVC. Debe llegarte el correo con el PDF.
-7. **En vivo**: activa tu cuenta de Stripe y cambia en `crispllay-config.php` a `sk_live_...`, el `price_` real y el `whsec_` de un webhook en modo live.
+7. **En vivo**: activa tu cuenta de Stripe y cambia en `crispllay-config.php` a `sk_live_...` y el `whsec_` de un webhook en modo live.
 
 Si algo falla, los errores quedan en hPanel → Avanzado → **Registros de errores de PHP**.

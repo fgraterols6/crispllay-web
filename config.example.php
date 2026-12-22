@@ -11,8 +11,6 @@
 return [
     // Stripe → Developers → API keys
     'STRIPE_SECRET_KEY'     => 'sk_test_xxx',
-    // Stripe → Product catalog → tu producto → Price ID
-    'STRIPE_PRICE_ID'       => 'price_xxx',
     // Stripe → Developers → Webhooks → tu endpoint → Signing secret
     'STRIPE_WEBHOOK_SECRET' => 'whsec_xxx',
     // Resend → API Keys
