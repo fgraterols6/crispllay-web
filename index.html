@@ -131,8 +131,9 @@ nav .btn{padding:10px 14px}
 .panel button:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
 .panel button:disabled{opacity:.7;cursor:wait}
 #pagar{background:var(--ink);border-radius:6px;padding:20px;color:var(--cream)}
-#pagar .o{display:flex;align-items:center;gap:12px;margin:18px 0;font-size:13px;color:var(--mute)}
-#pagar .o::before,#pagar .o::after{content:"";flex:1;height:1px;background:var(--line)}
+.o{display:flex;align-items:center;gap:14px;margin:20px 0 16px;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.o::before,.o::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.35)}
+.seguro{margin-top:14px;font-size:14px;color:rgba(255,255,255,.85)}
 #pagar label{display:block;font-size:14px;font-weight:500;margin-bottom:6px}
 #pagar input{width:100%;min-height:46px;padding:0 12px;margin-bottom:14px;border:1px solid #3a4560;border-radius:5px;background:#10141d;color:var(--cream);font:500 16px "Inter Tight",sans-serif}
 #pagar input:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
@@ -292,13 +293,14 @@ footer .row a{color:var(--cream)}
     </ul>
     <form id="buyForm" action="/api/checkout.php" method="POST"><button class="btn" id="buyBtn" type="submit">Comprar ahora</button></form>
     <form id="pagar" hidden>
-      <div id="rapido" hidden><div id="express"></div><div class="o">o paga con tarjeta</div></div>
       <label for="correo">Correo donde te llega la guía</label>
       <input id="correo" type="email" autocomplete="email" required placeholder="tu@correo.com">
       <div id="tarjeta"></div>
       <button class="btn" id="pagarBtn" type="submit">Pagar</button>
     </form>
     <p id="buyMsg" role="status"></p>
+    <div id="rapido" hidden><div class="o">Express Checkout</div><div id="express"></div></div>
+    <p class="seguro">Pago seguro procesado por Stripe.</p>
   </div>
 </section>
 
@@ -367,8 +369,9 @@ async function montarPago(){
   const res=await checkout.loadActions();
   if(res.type!=='success')throw new Error('stripe');
   const {actions}=res;
-  const total=actions.getSession().total.total.amount;
-  const texto='Pagar '+total;
+  // Stripe exige leer el total antes de cobrar.
+  const total=actions.getSession().total.total;
+  const texto='Pagar '+(total.minorUnitsAmount===1999?'$19.99':total.amount);
 
   const confirmar=async opciones=>{
     msg.textContent='';pagarBtn.disabled=true;pagarBtn.textContent='Procesando…';
@@ -387,15 +390,16 @@ async function montarPago(){
   express.on('ready',e=>{if(e&&'availablePaymentMethods' in e)mostrar(e.availablePaymentMethods)});
   express.on('availablepaymentmethodschange',e=>mostrar(e.paymentMethods));
   express.on('confirm',e=>confirmar({expressCheckoutConfirmEvent:e}));
-  const tarjeta=checkout.createPaymentElement({wallets:{applePay:'never',googlePay:'never',link:'never'}});
+  const tarjeta=checkout.createPaymentElement({wallets:{applePay:'never',googlePay:'never',link:'never'},layout:{type:'accordion',defaultCollapsed:false,visibleAccordionItemsCount:3}});
   pagar.addEventListener('submit',e=>{e.preventDefault();confirmar({email:correo.value.trim()})});
 
   // Stripe necesita que el contenedor sea visible para medir los botones.
   pagarBtn.textContent=texto;
   document.getElementById('rapido').hidden=false;
-  pagar.hidden=false;f.hidden=true;
   express.mount('#express');
-  tarjeta.mount('#tarjeta');
+
+  // "Comprar ahora" abre aquí mismo el pago con tarjeta.
+  return ()=>{pagar.hidden=false;f.hidden=true;tarjeta.mount('#tarjeta');correo.focus()};
 }
 let pago=null;
 const prepararPago=()=>pago??=montarPago();
@@ -406,7 +410,7 @@ new IntersectionObserver((v,o)=>{
 f.addEventListener('submit',async e=>{
   e.preventDefault();
   btn.disabled=true;btn.textContent='Abriendo pago seguro…';msg.textContent='';
-  try{await prepararPago()}
+  try{(await prepararPago())();listo()}
   // Si el pago integrado no está disponible, abre la página de Stripe.
   catch(_){medirPago();f.submit()}
 });
