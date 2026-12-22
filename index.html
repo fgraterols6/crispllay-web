@@ -390,7 +390,7 @@ async function montarPago(){
   express.on('ready',e=>{if(e&&'availablePaymentMethods' in e)mostrar(e.availablePaymentMethods)});
   express.on('availablepaymentmethodschange',e=>mostrar(e.paymentMethods));
   express.on('confirm',e=>confirmar({expressCheckoutConfirmEvent:e}));
-  const tarjeta=checkout.createPaymentElement({wallets:{applePay:'never',googlePay:'never',link:'never'},layout:{type:'accordion',defaultCollapsed:false,visibleAccordionItemsCount:3}});
+  const tarjeta=checkout.createPaymentElement({wallets:{applePay:'never',googlePay:'never',link:'never'},fields:{billingDetails:{name:'always'}},layout:{type:'accordion',defaultCollapsed:false,visibleAccordionItemsCount:3}});
   pagar.addEventListener('submit',e=>{e.preventDefault();confirmar({email:correo.value.trim()})});
 
   // Stripe necesita que el contenedor sea visible para medir los botones.
