@@ -85,10 +85,17 @@ nav .btn{padding:10px 14px}
 .guide .cell p{font-size:14px;margin-top:8px}
 .c2{grid-column:span 2}.r2{grid-row:span 2}
 .cell .num{font-weight:900;font-size:84px;letter-spacing:-.07em;line-height:.8;background:linear-gradient(120deg,#8fb0ff,#a27bff);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em;align-self:flex-start}
-.keys{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;max-width:340px;margin:auto;width:100%}
-.key{aspect-ratio:1.25;border-radius:22px;display:grid;place-items:center;background:linear-gradient(150deg,#1b1e34,#0c0e1a);box-shadow:var(--relieve);color:var(--k);animation:bob 5s ease-in-out infinite;animation-delay:var(--d)}
-.key svg{width:44px;height:44px;filter:drop-shadow(0 0 14px var(--k))}
-@keyframes bob{50%{transform:translateY(-9px)}}
+.keys{position:relative;flex:1;min-height:290px}
+.key{position:absolute;width:var(--w,112px);aspect-ratio:1;border-radius:26%;display:grid;place-items:center;rotate:var(--r);color:var(--k);background:var(--b);box-shadow:0 18px 0 -4px var(--l),0 34px 50px -8px var(--s);animation:flota var(--t) ease-in-out var(--d) infinite;transition:translate .15s,box-shadow .15s}
+.key::after{content:"";position:absolute;inset:7%;border-radius:22%;border-top:1.5px solid rgba(255,255,255,.55);pointer-events:none}
+.key svg{width:46%;height:46%;animation:late var(--t) ease-in-out var(--d) infinite}
+.key:hover{translate:0 12px;box-shadow:0 6px 0 -4px var(--l),0 14px 26px -8px var(--s)}
+.t1{left:5%;top:6%;--r:-14deg;--t:6s;--d:0s;--k:#fff;--b:linear-gradient(160deg,#b98aff,#7d35f5);--l:#4c1aa8;--s:rgba(145,70,255,.75)}
+.t2{right:7%;top:2%;--r:15deg;--t:7s;--d:-2s;--k:#53fc18;--b:linear-gradient(160deg,#3a4150,#12161e);--l:#07090d;--s:rgba(83,252,24,.3)}
+.t3{left:34%;top:42%;--w:124px;--r:9deg;--t:6.6s;--d:-4s;--k:#fff;--b:linear-gradient(160deg,#ff6b7f,#f0082f);--l:#96061f;--s:rgba(255,20,60,.65)}
+.t4{right:6%;bottom:8%;--w:92px;--r:-9deg;--t:5.4s;--d:-1s;--k:#0b0d14;--b:linear-gradient(160deg,#fff,#c9d2e3);--l:#8f99ad;--s:rgba(0,0,0,.8)}
+@keyframes flota{0%,100%{transform:none}35%{transform:translateY(-14px) rotate(7deg)}70%{transform:translateY(5px) rotate(-5deg)}}
+@keyframes late{0%,72%,100%{transform:none}80%{transform:scale(1.2)}88%{transform:scale(.96)}}
 .meter{display:grid;gap:14px}
 .meter div{display:grid;grid-template-columns:44px 1fr;align-items:center;font-size:12px;font-weight:800;letter-spacing:.04em;color:var(--mute)}
 .meter span,.bits span{display:block;height:16px;border-radius:9px;background:#090b15;box-shadow:var(--hundido);overflow:hidden;padding:4px}
@@ -112,7 +119,7 @@ nav .btn{padding:10px 14px}
 @keyframes llega{0%{opacity:0;transform:translateY(12px)}10%,90%{opacity:1;transform:none}100%{opacity:0}}
 @media(max-width:900px){.bento{grid-template-columns:1fr 1fr}}
 @media(max-width:760px){.guide .lab{grid-template-columns:1fr}}
-@media(max-width:480px){.bento{grid-auto-rows:auto;gap:12px}.cell{padding:18px}.guide .cell h3{font-size:18px}.guide .cell p{font-size:13px}.cell .num{font-size:64px}.checks{gap:12px}.checks li{font-size:13px;gap:9px}}
+@media(max-width:480px){.keys{min-height:260px}.key{width:calc(var(--w,112px)*.76)}.bento{grid-auto-rows:auto;gap:12px}.cell{padding:18px}.guide .cell h3{font-size:18px}.guide .cell p{font-size:13px}.cell .num{font-size:64px}.checks{gap:12px}.checks li{font-size:13px;gap:9px}}
 
 /* split headline */
 .split{padding:40px 0 100px;border-bottom:1px solid var(--line)}
@@ -255,7 +262,7 @@ footer .row a{color:var(--cream)}
     </div>
     <div class="bento">
       <div class="cell glass c2 r2 rv">
-        <div class="keys" aria-hidden="true"><div class="key" style="--k:#a970ff;--d:-0.0s"><svg viewBox="0 0 48 48"><path d="M8 4 4 12v28h10v6h6l6-6h8l12-12V4Zm34 22-7 7h-9l-6 6v-6h-8V8h30Z" fill="currentColor"/><path d="M30 14h4v11h-4zm-10 0h4v11h-4z" fill="currentColor"/></svg></div><div class="key" style="--k:#53fc18;--d:-1.3s"><svg viewBox="0 0 48 48"><path d="M6 6h12v10h4V12h4V8h4V6h12v12h-4v4h-4v4h4v4h4v12H30v-2h-4v-4h-4v-4h-4v10H6Z" fill="currentColor"/></svg></div><div class="key" style="--k:#ff4d67;--d:-2.6s"><svg viewBox="0 0 48 48"><rect x="2" y="10" width="44" height="30" rx="9" fill="currentColor"/><path d="M20 18v14l12-7Z" fill="#0c0e1a"/></svg></div><div class="key" style="--k:#eef3ff;--d:-3.9s"><svg viewBox="0 0 48 48"><path d="M30 4h7a11 11 0 0 0 9 9v7a17 17 0 0 1-9-3v14a12 12 0 1 1-12-12v7a5 5 0 1 0 5 5Z" fill="currentColor"/></svg></div></div>
+        <div class="keys" aria-hidden="true"><div class="key t1"><svg viewBox="0 0 48 48"><path d="M8 4 4 12v28h10v6h6l6-6h8l12-12V4Zm34 22-7 7h-9l-6 6v-6h-8V8h30Z" fill="currentColor"/><path d="M30 14h4v11h-4zm-10 0h4v11h-4z" fill="currentColor"/></svg></div><div class="key t2"><svg viewBox="0 0 48 48"><path d="M6 6h12v10h4V12h4V8h4V6h12v12h-4v4h-4v4h4v4h4v12H30v-2h-4v-4h-4v-4h-4v10H6Z" fill="currentColor"/></svg></div><div class="key t3"><svg viewBox="0 0 48 48"><rect x="2" y="10" width="44" height="30" rx="9" fill="currentColor"/><path d="M20 18v14l12-7Z" fill="#e80a30"/></svg></div><div class="key t4"><svg viewBox="0 0 48 48"><path d="M30 4h7a11 11 0 0 0 9 9v7a17 17 0 0 1-9-3v14a12 12 0 1 1-12-12v7a5 5 0 1 0 5 5Z" fill="currentColor"/></svg></div></div>
         <div><h3>Multistream</h3><p>Sal en vivo en Twitch, Kick, YouTube y TikTok a la vez.</p></div>
       </div>
       <div class="cell glass c2 rv">
