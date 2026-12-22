@@ -1,0 +1,40 @@
+:root{color-scheme:dark;--acc:#3d7bff;--ink:#050608;--ink2:#0d1017;--cream:#eef3ff;--mute:#8c97ab;--line:#232a36}
+*{box-sizing:border-box;margin:0}
+body{background:var(--ink);color:var(--cream);font:500 15px/1.5 "Inter Tight",system-ui,sans-serif}
+h1{font-weight:900;font-size:32px;letter-spacing:-.04em;text-transform:uppercase;line-height:1}
+h2{font-weight:700;font-size:16px}
+header,#panel{max-width:1080px;margin:0 auto;padding:28px 20px}
+header{display:flex;justify-content:space-between;align-items:center;padding-bottom:0}
+.login{max-width:360px;margin:18vh auto 0;padding:0 20px;display:grid;gap:24px}
+.login form{display:grid;gap:10px}
+input,select,button{font:inherit;color:inherit}
+input,select{background:var(--ink2);border:1px solid var(--line);border-radius:4px;padding:11px 12px;min-height:44px;width:100%}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:4px;min-height:46px;font-weight:700;cursor:pointer}
+.link{background:none;border:0;color:var(--mute);cursor:pointer;min-height:44px;text-decoration:underline}
+:focus-visible{outline:2px solid var(--cream);outline-offset:2px}
+.nota{color:var(--mute);border-left:2px solid var(--acc);padding-left:12px;margin-bottom:20px}
+.filtros{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.filtros button{background:none;border:1px solid var(--line);border-radius:4px;padding:0 14px;min-height:44px;cursor:pointer;color:var(--mute)}
+.filtros button[aria-pressed=true]{border-color:var(--acc);color:var(--cream);font-weight:700}
+.cifras{display:flex;flex-wrap:wrap;gap:20px 56px;margin-bottom:32px}
+.cifras span{display:block;color:var(--mute);font-size:14px}
+.cifras b{font-weight:900;font-size:40px;letter-spacing:-.04em;line-height:1.1}
+.graf{position:relative;background:var(--ink2);border:1px solid var(--line);border-radius:6px;padding:20px;margin-bottom:36px}
+.graf svg{display:block;width:100%;height:240px;margin-top:12px;overflow:visible}
+.graf text{fill:var(--mute);font-size:12px}
+.graf .bar{fill:var(--acc)}
+.graf g:hover .bar,.graf g:focus .bar{fill:#86adff}
+.graf g:focus{outline:none}
+.graf .rej{stroke:var(--line)}
+.tip{position:absolute;pointer-events:none;background:var(--cream);color:var(--ink);border-radius:4px;padding:6px 10px;font-size:13px;white-space:nowrap;transform:translate(-50%,-100%)}
+.tip b{display:block;font-size:15px}
+.cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.cab input{max-width:280px}
+.tabla{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:620px}
+th{text-align:left;color:var(--mute);font-weight:500;font-size:13px}
+th,td{padding:12px 12px 12px 0;border-bottom:1px solid var(--line)}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+td small{display:block;color:var(--mute)}
+.vacio{color:var(--mute);padding:28px 0}
+@media(max-width:560px){.cab input{max-width:none}}
