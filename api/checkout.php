@@ -13,7 +13,19 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 
 [$status, $session] = stripe_post('checkout/sessions', [
     'mode' => 'payment',
-    'line_items' => [['price' => cfg('STRIPE_PRICE_ID'), 'quantity' => 1]],
+    // El precio va aquí, en centavos: no hace falta crear un producto en Stripe.
+    // Si lo cambias, cambia también el que se ve en index.html.
+    'line_items' => [[
+        'quantity' => 1,
+        'price_data' => [
+            'currency' => 'usd',
+            'unit_amount' => 1999,
+            'product_data' => [
+                'name' => 'Stream Like a Pro',
+                'description' => 'Guía en PDF de crispllay. Te llega por correo.',
+            ],
+        ],
+    ]],
     // Stripe pide el correo en la página de pago; ahí enviamos el PDF.
     'customer_creation' => 'always',
     'allow_promotion_codes' => 'true',
