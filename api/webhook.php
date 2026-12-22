@@ -82,7 +82,7 @@ function handle_webhook(string $raw, string $sig) {
         'from' => cfg('EMAIL_FROM', 'crispllay <guia@crispllay.com>'),
         'to' => [$email],
         // Resend no puede enviar desde @gmail.com; las respuestas del comprador llegan a este correo.
-        'reply_to' => cfg('REPLY_TO', 'crispllay@gmail.com'),
+        'reply_to' => 'contacto.crispllay@gmail.com',
         'subject' => 'Tu guía Stream Like a Pro 🎮',
         'html' => $html,
         'attachments' => [['filename' => 'Stream-Like-a-Pro-crispllay.pdf', 'content' => base64_encode($pdf)]],
