@@ -4,6 +4,9 @@
 // enviamos el PDF de la guía por correo (Resend) al email del comprador.
 require_once __DIR__ . '/_lib.php';
 
+// Resend solo envía desde un dominio verificado, nunca desde @gmail.com.
+const REMITENTE = 'crispllay <guia@crispllay.com>';
+
 function respond(int $code, string $msg) {
     http_response_code($code);
     echo $msg;
@@ -28,7 +31,7 @@ function avisar_venta(array $session, string $email, string $name, array $datos)
         'Content-Type: application/json',
         'Idempotency-Key: venta-' . ($session['id'] ?? ''),
     ], json_encode([
-        'from' => cfg('EMAIL_FROM', 'crispllay <guia@crispllay.com>'),
+        'from' => REMITENTE,
         'to' => [$para],
         'reply_to' => $email,
         'subject' => 'Nueva venta: ' . html_entity_decode($datos['{{total}}'], ENT_QUOTES, 'UTF-8') . ($name !== '' ? ' · ' . preg_replace('/\s+/', ' ', $name) : ''),
@@ -79,7 +82,7 @@ function handle_webhook(string $raw, string $sig) {
         // Si Stripe reintenta, Resend no manda el correo dos veces.
         'Idempotency-Key: guia-' . ($session['id'] ?? ''),
     ], json_encode([
-        'from' => cfg('EMAIL_FROM', 'crispllay <guia@crispllay.com>'),
+        'from' => REMITENTE,
         'to' => [$email],
         // Resend no puede enviar desde @gmail.com; las respuestas del comprador llegan a este correo.
         'reply_to' => 'contacto.crispllay@gmail.com',
